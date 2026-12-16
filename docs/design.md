@@ -392,7 +392,7 @@ CSCLASS-FINAL-WORK/
 ├── crawler.py              # 只读选课数据爬虫：SSO 登录、批次发现、5 类课程抓取、归档
 ├── selector.py             # 自动选课：五类通道、只读自检、批次监控、SelectionRunner 任务引擎
 ├── requirements.txt        # flask、requests、pycryptodome
-├── 启动.command             # macOS 一键启动脚本（自动建 venv、装依赖、启动并打开浏览器）
+├── run.command             # macOS 一键启动脚本（自动建 venv、装依赖、启动并打开浏览器）
 ├── run.bat                 # Windows 一键启动脚本
 ├── config.json             # 年级、专业、班级等非敏感配置（规划，已 gitignore）
 ├── data/
@@ -417,7 +417,7 @@ CSCLASS-FINAL-WORK/
 
 ### 一键启动（推荐）
 
-- **macOS**：双击项目根目录的 `启动.command`。
+- **macOS**：双击项目根目录的 `run.command`。
 - **Windows**：双击项目根目录的 `run.bat`。
 
 首次运行会自动创建 `.venv` 虚拟环境并安装依赖（需要联网，仅此一次），随后启动本地服务并自动打开浏览器；默认从 5000 端口开始查找可用端口。关闭服务时在终端窗口按 `Ctrl+C` 或直接关闭窗口即可。
