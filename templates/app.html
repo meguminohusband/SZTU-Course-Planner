@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>选课助手 · 选课工作台</title>
+<style>
+  :root {
+    --ink: #1d2939;
+    --paper: #fffdf8;
+    --line: #e4dccb;
+    --green: #1f5e4f;
+    --amber: #b9782f;
+    --purple: #6d5aa8;
+    --red: #c94b3f;
+    --lab: #3b7a8c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: #ece7dc;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(90, 80, 65, .22); border-radius: 999px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  .va { display: grid; grid-template-columns: 396px minmax(0, 1fr); height: 100vh; overflow: hidden; background: #ece7dc; }
+  .va .sidebar { background: #fbf8f1; border-right: 1px solid #dcd4c4; display: flex; flex-direction: column; min-height: 0; }
+  .va .brand { padding: 20px 20px 12px; display: flex; align-items: center; gap: 10px; }
+  .va .logo-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #1f5e4f, #3b8b73); color: #fff; display: grid; place-items: center; font-weight: 800; flex: 0 0 auto; }
+  .va .brand h1 { font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif; font-size: 18px; letter-spacing: .02em; }
+  .va .brand small { display: block; color: #8b8272; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; margin-top: 2px; }
+  .va .type-tabs { margin: 6px 16px 10px; background: #efe8da; padding: 4px; border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 3px; }
+  .va .type-tab { border: 0; background: transparent; border-radius: 9px; padding: 7px 4px; font-size: 11px; color: #7d7464; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .va .type-tab strong { font-size: 10.5px; font-weight: 650; }
+  .va .type-tab span { font-size: 8.5px; opacity: .75; }
+  .va .type-tab.is-active { background: #1f5e4f; color: #fff; box-shadow: 0 3px 8px rgba(31, 94, 79, .25); }
+  .va .search-box { margin: 0 16px 8px; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #e3dbcb; border-radius: 11px; padding: 9px 11px; }
+  .va .search-box svg { width: 14px; height: 14px; color: #9a9080; flex: 0 0 auto; }
+  .va .search-box input { border: 0; outline: 0; background: transparent; width: 100%; font-size: 11.5px; color: #2b2a26; }
+  .va .search-box input::placeholder { color: #a49a89; }
+  .va .filter-row { display: flex; gap: 6px; padding: 0 16px 10px; }
+  .va .chip { border: 1px solid #e0d8c8; background: #fffdf8; color: #7f7665; border-radius: 999px; padding: 5px 9px; font-size: 9.5px; }
+  .va .chip.is-on { background: #233d35; color: #fff; border-color: #233d35; }
+  .va .course-list { overflow-y: auto; padding: 4px 16px 18px; flex: 1; }
+  .va .course-card { background: #fff; border: 1px solid #e6dfd1; border-radius: 14px; padding: 12px; margin-bottom: 9px; }
+  .va .course-card.is-picked { border-color: #b9d3c8; box-shadow: 0 0 0 2px rgba(31, 94, 79, .06); }
+  .va .course-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .va .course-head h3 { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+  .va .course-code { display: block; font-size: 8.5px; color: #a09786; letter-spacing: .06em; margin-top: 2px; }
+  .va .credit { font-size: 9px; color: #5e7a6e; background: #eef5f1; border-radius: 6px; padding: 3px 6px; white-space: nowrap; }
+  .va .course-meta { font-size: 9.5px; color: #8a8171; margin-top: 6px; line-height: 1.5; }
+  .va .course-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  .va .picked-dot { font-size: 8.5px; color: #1f5e4f; background: #e9f4ee; padding: 3px 7px; border-radius: 999px; min-height: 16px; }
+  .va .picked-dot:empty { background: transparent; padding: 0; }
+  .va .link-btn { border: 0; background: transparent; color: #1f5e4f; font-size: 9.5px; padding: 2px; text-decoration: underline; text-underline-offset: 2px; }
+  .va .class-list { border-top: 1px dashed #e6dfd1; margin-top: 9px; padding-top: 8px; display: grid; gap: 7px; }
+  .va .class-row { background: #f8f4eb; border: 1px solid #eee7d9; border-radius: 10px; padding: 8px; display: flex; gap: 8px; align-items: flex-start; }
+  .va .class-row.is-selected { background: #edf6f1; border-color: #a9cdbd; }
+  .va .class-main { flex: 1; min-width: 0; }
+  .va .class-teacher { font-size: 10.5px; font-weight: 650; display: flex; align-items: center; gap: 5px; }
+  .va .class-line { font-size: 9px; color: #6f685b; margin-top: 2px; line-height: 1.45; }
+  .va .class-line.muted { color: #9a9181; }
+  .va .mini-tag { font-size: 7.5px; padding: 1px 5px; border-radius: 999px; font-weight: 500; }
+  .va .mini-tag.danger { background: #fbe9e6; color: #b53a30; }
+  .va .conflict-note { font-size: 8.5px; color: #b53a30; margin-top: 3px; }
+  .va .cap-bar { height: 3px; background: #e7e0d2; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+  .va .cap-bar span { display: block; height: 100%; background: #4b8a72; border-radius: 999px; }
+  .va .cap-bar span.is-full { background: #c94b3f; }
+  .va .cap-bar span.is-near { background: #c58a3e; }
+  .va .pill-btn { border: 1px solid #d8d0c1; background: #fff; color: #4b463c; border-radius: 999px; padding: 4px 8px; font-size: 8.5px; white-space: nowrap; }
+  .va .pill-btn.is-on { background: #1f5e4f; border-color: #1f5e4f; color: #fff; }
+  .va .empty-note { font-size: 9px; color: #a19887; text-align: center; padding: 14px 4px; }
+  .va .sidebar-foot { padding: 8px 16px 12px; font-size: 8px; color: #a69c8b; border-top: 1px solid #eee7d9; line-height: 1.6; }
+  .va .sidebar-foot a { color: #1f5e4f; text-decoration: underline; text-underline-offset: 2px; }
+  .va .main { height: 100vh; overflow-y: auto; padding: 22px 26px 110px; }
+  .va .topbar { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+  .va .eyebrow { font-size: 9.5px; letter-spacing: .12em; color: #8d8270; text-transform: uppercase; }
+  .va h1 { font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif; font-size: 28px; margin-top: 4px; letter-spacing: .01em; }
+  .va .subtitle { font-size: 10.5px; color: #8c8273; margin-top: 4px; }
+  .va .stats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .va .stat { background: #fffdf8; border: 1px solid #e0d8c8; border-radius: 13px; padding: 9px 12px; min-width: 74px; }
+  .va .stat span { display: block; font-size: 8.5px; color: #948a78; }
+  .va .stat strong { font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .va .stat em { font-style: normal; font-size: 8.5px; color: #948a78; margin-left: 2px; }
+  .va .stat.is-warn strong { color: #b53a30; }
+  .va .data-banner { margin: 15px 0 0; background: #f6efe1; border: 1px solid #e4d4b8; color: #6d5226; border-radius: 12px; padding: 10px 12px; font-size: 10.5px; line-height: 1.6; display: flex; gap: 8px; align-items: flex-start; }
+  .va .data-banner b { font-weight: 700; }
+  .va .data-banner a { color: #8a5a18; font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
+  .va .conflict-banner { margin: 15px 0; background: #fbece9; border: 1px solid #ecc8c2; color: #7d2c25; border-radius: 12px; padding: 10px 12px; font-size: 10.5px; line-height: 1.6; display: flex; gap: 8px; align-items: flex-start; }
+  .va .conflict-banner.is-ok { background: #edf6f0; border-color: #c4dfd1; color: #25604b; }
+  .va .conflict-banner strong { font-weight: 700; }
+  .va .conflict-banner .pairs { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+  .va .conflict-banner .pair { color: #7d2c25; }
+  .va .paper { background: #fffdf8; border: 1px solid #ded6c6; border-radius: 18px; padding: 16px; box-shadow: 0 8px 24px rgba(74, 62, 44, .06); }
+  .va .paper-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+  .va .paper-head h2 { font-size: 14px; font-weight: 700; }
+  .va .legend { display: flex; gap: 9px; align-items: center; font-size: 8.5px; color: #8c8273; flex-wrap: wrap; }
+  .va .legend i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; margin-right: 3px; }
+  .va .legend .plan { background: #2a6b58; }
+  .va .legend .cross { background: #b9782f; }
+  .va .legend .public { background: #6d5aa8; }
+  .va .legend .lab { background: #3b7a8c; }
+  .va .legend .other { background: #7a7a72; }
+  .va .legend .conflict { background: #c94b3f; }
+  .va .timetable-scroll { overflow-x: auto; }
+  .va .timetable { display: grid; grid-template-columns: 62px repeat(7, minmax(0, 1fr)); gap: 3px; min-width: 640px; }
+  .va .t-corner { grid-row: 1; grid-column: 1; }
+  .va .t-head { background: #f1ebde; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 9.5px; color: #71695b; font-weight: 600; }
+  .va .t-time { background: #f7f2e8; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+  .va .t-time b { font-size: 9.5px; color: #6b6355; }
+  .va .t-time span { font-size: 7.5px; color: #a19887; }
+  .va .t-cell { background: #fcfaf4; border: 1px solid #f1ebdf; border-radius: 6px; }
+  .va .t-block { border-radius: 8px; padding: 5px 6px; overflow: hidden; z-index: 2; box-shadow: 0 4px 12px rgba(38, 44, 35, .16); position: relative; }
+  .va .t-block.plan { background: linear-gradient(150deg, #2f7561, #1c4b3e); color: #f4fffa; }
+  .va .t-block.cross { background: linear-gradient(150deg, #c58a3e, #8f5a1e); color: #fff8ed; }
+  .va .t-block.public { background: linear-gradient(150deg, #7c6ab8, #4e3f80); color: #fbf8ff; }
+  .va .t-block.lab { background: linear-gradient(150deg, #4f8fa0, #2c5d6b); color: #f3fdff; }
+  .va .t-block.other { background: linear-gradient(150deg, #7a7a72, #4f4f49); color: #fff; }
+  .va .t-block.is-conflict { background: linear-gradient(150deg, #d45a4c, #9c2f27); color: #fff; outline: 2px solid #ffc0b7; }
+  .va .t-block .b-name { font-size: 10px; font-weight: 700; line-height: 1.25; }
+  .va .t-block .b-meta { font-size: 8px; opacity: .85; margin-top: 2px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .va .t-block .b-weeks { font-size: 7.5px; opacity: .75; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .va .t-block .b-warn { position: absolute; right: 4px; top: 4px; font-size: 7px; background: #fff; color: #b53a30; border-radius: 999px; padding: 1px 4px; font-weight: 700; }
+  .va .t-block.split-left { width: calc(50% - 2px); justify-self: start; }
+  .va .t-block.split-right { width: calc(50% - 2px); justify-self: end; }
+  .va .t-block.split-left .b-name, .va .t-block.split-right .b-name { font-size: 8.5px; }
+  .va .t-block.split-left .b-meta, .va .t-block.split-right .b-meta,
+  .va .t-block.split-left .b-weeks, .va .t-block.split-right .b-weeks { display: none; }
+  .va .no-time-card { margin: 0 0 12px; background: #f8f3e8; border: 1px dashed #d8cdb9; border-radius: 14px; padding: 11px 13px; }
+  .va .no-time-card h3 { font-size: 10.5px; color: #8a7f6d; font-weight: 650; margin-bottom: 7px; }
+  .va .no-time-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .va .no-time-chip { background: #f3ede1; border: 1px solid #e5dccb; border-radius: 999px; padding: 5px 9px; font-size: 9.5px; color: #5d5649; display: flex; gap: 6px; align-items: center; }
+  .va .no-time-chip button { border: 0; background: transparent; color: #a44a3e; font-size: 11px; padding: 0; }
+  .va .no-time-empty { font-size: 9px; color: #a19887; }
+
+  .state-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  .state-card { max-width: 520px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: 0 12px 32px rgba(72, 60, 42, .10); text-align: center; }
+  .state-card h1 { font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif; font-size: 24px; margin-bottom: 10px; }
+  .state-card p { font-size: 13px; color: #6f6553; line-height: 1.8; }
+  .state-card a { display: inline-block; margin-top: 18px; background: var(--green); color: #fff; text-decoration: none; border-radius: 10px; padding: 10px 18px; font-size: 13px; font-weight: 650; }
+
+  @media (max-width: 900px) {
+    .va { grid-template-columns: 1fr; height: auto; overflow: visible; }
+    .va .sidebar { border-right: 0; border-bottom: 1px solid #dcd4c4; }
+    .va .course-list { max-height: 55vh; }
+    .va .main { height: auto; padding: 18px 16px 60px; }
+    .va .topbar { flex-direction: column; }
+    .va .stats { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div id="app"><div class="state-page"><div class="state-card"><h1>正在加载课程数据…</h1><p>请稍候。</p></div></div></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+  const dayName = (d) => ["", "周一", "周二", "周三", "周四", "周五", "周六", "周日"][d] || "";
+  const PERIOD_TIMES = ["08:30", "09:15", "10:15", "11:00", "11:45", "14:00", "14:45", "15:45", "16:30", "17:15", "19:00", "19:41"];
+  const DAYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+  const STORAGE_KEY = "csclass.selected.v1";
+
+  let DATA = null;
+  let COURSES = [];
+  let CLASS_MAP = new Map();
+  let TYPE_MAP = {};
+
+  const state = {
+    type: null,
+    query: "",
+    freeOnly: false,
+    avoidConflict: false,
+    expanded: new Set(),
+    selected: loadSelected(),
+    focusSearch: false
+  };
+
+  function loadSelected() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return new Set(Array.isArray(raw) ? raw : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveSelected() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.selected)));
+    } catch (e) {
+      /* 隐私模式下不可写时忽略 */
+    }
+  }
+
+  function selectedClasses() {
+    return Array.from(state.selected).map((id) => CLASS_MAP.get(id)).filter(Boolean);
+  }
+
+  function courseSelectedClass(course) {
+    return course.classes.find((clazz) => state.selected.has(clazz.id)) || null;
+  }
+
+  function totalCredits() {
+    const sum = selectedClasses().reduce((acc, clazz) => acc + clazz.course.credits, 0);
+    return Math.round(sum * 10) / 10;
+  }
+
+  function selectedCourseCount() {
+    return new Set(selectedClasses().map((clazz) => clazz.course.code)).size;
+  }
+
+  function sessionsOverlap(a, b) {
+    if (a.day !== b.day) return false;
+    if (a.start > b.end || b.start > a.end) return false;
+    return a.weeks.some((w) => b.weeks.includes(w));
+  }
+
+  function conflictsBetween(a, b) {
+    for (const sa of a.sessions || []) {
+      for (const sb of b.sessions || []) {
+        if (!sessionsOverlap(sa, sb)) continue;
+        const start = Math.max(sa.start, sb.start);
+        const end = Math.min(sa.end, sb.end);
+        const weeksHit = sa.weeks.filter((w) => sb.weeks.includes(w));
+        return { day: sa.day, start, end, weeks: weeksHit };
+      }
+    }
+    return null;
+  }
+
+  function conflictPairs() {
+    const list = selectedClasses();
+    const pairs = [];
+    for (let i = 0; i < list.length; i += 1) {
+      for (let j = i + 1; j < list.length; j += 1) {
+        if (list[i].course.code === list[j].course.code) continue;
+        const info = conflictsBetween(list[i], list[j]);
+        if (info) pairs.push({ a: list[i], b: list[j], info });
+      }
+    }
+    return pairs;
+  }
+
+  function previewConflict(clazz) {
+    for (const other of selectedClasses()) {
+      if (other.course.code === clazz.course.code) continue;
+      const info = conflictsBetween(clazz, other);
+      if (info) return { other, info };
+    }
+    return null;
+  }
+
+  function formatWeeks(list) {
+    const sorted = Array.from(new Set(list)).sort((a, b) => a - b);
+    const ranges = [];
+    let start = null;
+    let prev = null;
+    sorted.forEach((w) => {
+      if (start === null) { start = prev = w; }
+      else if (w === prev + 1) { prev = w; }
+      else { ranges.push([start, prev]); start = prev = w; }
+    });
+    if (start !== null) ranges.push([start, prev]);
+    return "第 " + ranges.map(([a, b]) => (a === b ? String(a) : a + "–" + b)).join("、") + " 周";
+  }
+
+  function typeCount(type) {
+    return TYPE_MAP[type] ? TYPE_MAP[type].count : 0;
+  }
+
+  function visibleClasses(course) {
+    return course.classes.filter((clazz) => {
+      if (state.selected.has(clazz.id)) return true;
+      if (state.freeOnly && clazz.capacity > 0 && clazz.enrolled >= clazz.capacity) return false;
+      if (state.avoidConflict && previewConflict(clazz)) return false;
+      return true;
+    });
+  }
+
+  function filteredCourses() {
+    const q = state.query.trim().toLowerCase();
+    return COURSES.filter((course) => {
+      if (course.type !== state.type) return false;
+      if (q) {
+        const hay = [course.name, course.code, course.nature, course.category]
+          .concat(course.classes.map((clazz) => clazz.teacher)).join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return visibleClasses(course).length > 0;
+    });
+  }
+
+  function selectClass(id) {
+    const clazz = CLASS_MAP.get(id);
+    if (!clazz) return;
+    if (state.selected.has(id)) {
+      state.selected.delete(id);
+    } else {
+      clazz.course.classes.forEach((sibling) => state.selected.delete(sibling.id));
+      state.selected.add(id);
+      state.expanded.add(clazz.course.code);
+    }
+    saveSelected();
+    render();
+  }
+
+  function capacityPct(clazz) {
+    if (!clazz.capacity) return 0;
+    return Math.min(100, Math.round((clazz.enrolled / clazz.capacity) * 100));
+  }
+
+  function capClass(clazz) {
+    if (clazz.capacity > 0 && clazz.enrolled >= clazz.capacity) return "is-full";
+    if (capacityPct(clazz) >= 90) return "is-near";
+    return "";
+  }
+
+  function classButtonLabel(clazz, course) {
+    if (state.selected.has(clazz.id)) return "移出";
+    if (courseSelectedClass(course)) return "换到此班";
+    return "加入";
+  }
+
+  function classConflictLabel(clazz) {
+    const hit = previewConflict(clazz);
+    if (!hit) return "";
+    return "⚠ 与 " + hit.other.course.name + " 冲突";
+  }
+
+  function buildBlocks() {
+    const blocks = [];
+    selectedClasses().forEach((clazz) => {
+      (clazz.sessions || []).forEach((session) => {
+        blocks.push({ clazz, course: clazz.course, session, conflict: false, split: "" });
+      });
+    });
+    for (let i = 0; i < blocks.length; i += 1) {
+      for (let j = i + 1; j < blocks.length; j += 1) {
+        const a = blocks[i];
+        const b = blocks[j];
+        if (a.course.code === b.course.code) continue;
+        if (sessionsOverlap(a.session, b.session)) {
+          a.conflict = true;
+          b.conflict = true;
+          if (!a.split) a.split = "split-left";
+          if (!b.split) b.split = "split-right";
+        }
+      }
+    }
+    return blocks;
+  }
+
+  function renderTimetable() {
+    const blocks = buildBlocks();
+    const maxPeriod = DATA.max_period || 12;
+    const rows = "grid-template-rows:32px repeat(" + maxPeriod + ",52px)";
+    let html = '<div class="timetable-scroll"><div class="timetable" style="' + rows + '">';
+    html += '<div class="t-corner" style="grid-row:1;grid-column:1"></div>';
+    DAYS.forEach((day, i) => {
+      html += '<div class="t-head" style="grid-row:1;grid-column:' + (i + 2) + '">' + day + "</div>";
+    });
+    for (let p = 1; p <= maxPeriod; p += 1) {
+      const time = PERIOD_TIMES[p - 1];
+      html += '<div class="t-time" style="grid-row:' + (p + 1) + ';grid-column:1"><b>' + p + "</b>" +
+        (time ? "<span>" + time + "</span>" : "") + "</div>";
+      for (let d = 1; d <= 7; d += 1) {
+        html += '<div class="t-cell" style="grid-row:' + (p + 1) + ";grid-column:" + (d + 1) + '"></div>';
+      }
+    }
+    blocks.forEach((block) => {
+      const s = block.session;
+      const style = "grid-row:" + (s.start + 1) + ";grid-column:" + (s.day + 1) + ";grid-row-end:span " + (s.end - s.start + 1);
+      const classes = ["t-block", block.course.type];
+      if (block.conflict) classes.push("is-conflict");
+      if (block.split) classes.push(block.split);
+      const title = block.course.name + " · " + block.clazz.teacher + " · " + block.clazz.room + " · " + block.clazz.weeksText;
+      html += '<div class="' + classes.join(" ") + '" style="' + style + '" title="' + esc(title) + '">';
+      html += '<div class="b-name">' + esc(block.course.name) + "</div>";
+      html += '<div class="b-meta">' + esc(block.clazz.teacher) + " · " + esc(block.clazz.room.split(" / ")[0]) + "</div>";
+      html += '<div class="b-weeks">' + esc(block.clazz.weeksText) + "</div>";
+      if (block.conflict && !block.split) html += '<span class="b-warn">冲突</span>';
+      html += "</div>";
+    });
+    return html + "</div></div>";
+  }
+
+  function conflictBannerA() {
+    const pairs = conflictPairs();
+    if (!pairs.length) {
+      return '<div class="conflict-banner is-ok"><span>✓</span><div><strong>当前没有时间冲突</strong><div>继续添加课程试试。</div></div></div>';
+    }
+    return '<div class="conflict-banner"><span>⚠</span><div><strong>' + pairs.length + ' 处时间冲突</strong><div class="pairs">' +
+      pairs.map((p) => '<div class="pair">' + esc(p.a.course.name) + "（" + esc(p.a.teacher) + "） × " + esc(p.b.course.name) + "（" + esc(p.b.teacher) + "） · " + dayName(p.info.day) + " " + p.info.start + "–" + p.info.end + " 节 · " + formatWeeks(p.info.weeks) + "</div>").join("") +
+      '</div><div style="margin-top:3px;opacity:.8">冲突课程仍然保留在课表上，请自行决定是否调整。</div></div></div>';
+  }
+
+  function renderNoTimeA() {
+    const list = selectedClasses().filter((clazz) => !clazz.sessions || clazz.sessions.length === 0);
+    const title = list.length ? "无固定时间的课程（" + list.length + "）" : "无固定时间的课程";
+    return '<div class="no-time-card"><h3>' + title + '</h3>' +
+      (list.length
+        ? '<div class="no-time-list">' + list.map((clazz) =>
+            '<span class="no-time-chip">' + esc(clazz.course.name) + " · " + esc(clazz.teacher) +
+            '<button type="button" data-action="toggle-class" data-class-id="' + clazz.id + '" aria-label="移出">×</button></span>'
+          ).join("") + "</div>"
+        : '<div class="no-time-empty">实习、实验、网课等没有固定上课时间的课程，选中后会显示在这里。</div>') +
+      "</div>";
+  }
+
+  function classRowA(clazz, course) {
+    const selected = state.selected.has(clazz.id);
+    const full = clazz.capacity > 0 && clazz.enrolled >= clazz.capacity;
+    const conflict = classConflictLabel(clazz);
+    return '<div class="class-row' + (selected ? " is-selected" : "") + '">' +
+      '<div class="class-main">' +
+        '<div class="class-teacher">' + esc(clazz.teacher) + (full ? '<span class="mini-tag danger">已满</span>' : "") + "</div>" +
+        '<div class="class-line">' + esc(clazz.time) + " · " + esc(clazz.room) + "</div>" +
+        '<div class="class-line muted">' + esc(clazz.weeksText) + " · " + clazz.enrolled + "/" + clazz.capacity + " 人</div>" +
+        (conflict ? '<div class="conflict-note">' + conflict + "</div>" : "") +
+        '<div class="cap-bar"><span class="' + capClass(clazz) + '" style="width:' + capacityPct(clazz) + '%"></span></div>' +
+      "</div>" +
+      '<button type="button" class="pill-btn' + (selected ? " is-on" : "") + '" data-action="toggle-class" data-class-id="' + clazz.id + '">' + classButtonLabel(clazz, course) + "</button>" +
+    "</div>";
+  }
+
+  function courseCardA(course) {
+    const selectedCl = courseSelectedClass(course);
+    const open = state.expanded.has(course.code);
+    const classes = visibleClasses(course);
+    return '<article class="course-card' + (selectedCl ? " is-picked" : "") + '">' +
+      '<div class="course-head"><div><h3>' + esc(course.name) + '</h3><span class="course-code">' + esc(course.code) + "</span></div><span class=\"credit\">" + course.credits + " 学分</span></div>" +
+      '<div class="course-meta">' + esc(TYPE_MAP[course.type] ? TYPE_MAP[course.type].label : "其他") + " · " + esc(course.nature) + " · " + esc(course.category) + " · " + course.classes.length + " 个教学班</div>" +
+      '<div class="course-actions"><span class="picked-dot">' + (selectedCl ? "已加入" : "") + '</span><button type="button" class="link-btn" data-action="toggle-course" data-course="' + course.code + '">' + (open ? "收起" : "查看教学班") + "</button></div>" +
+      (open ? '<div class="class-list">' + (classes.length ? classes.map((clazz) => classRowA(clazz, course)).join("") : '<div class="empty-note">当前筛选下没有可选教学班</div>') + "</div>" : "") +
+    "</article>";
+  }
+
+  function renderA() {
+    const courses = filteredCourses();
+    const pairs = conflictPairs();
+    const types = DATA.types || [];
+    return '<div class="va">' +
+      '<aside class="sidebar">' +
+        '<div class="brand"><div class="logo-mark">选</div><div><h1>选课助手</h1><small>Course Planner</small></div></div>' +
+        '<div class="type-tabs">' +
+          types.map((t) =>
+            '<button type="button" class="type-tab' + (state.type === t.key ? " is-active" : "") + '" data-action="type" data-type="' + t.key + '" title="' + esc(t.full) + '"><strong>' + esc(t.label) + "</strong><span>" + t.count + " 门</span></button>"
+          ).join("") +
+        "</div>" +
+        '<div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input data-search type="search" placeholder="搜课名、课程号或老师" value="' + esc(state.query) + '"></div>' +
+        '<div class="filter-row"><button type="button" class="chip' + (state.freeOnly ? " is-on" : "") + '" data-action="free-only">只看有空位</button><button type="button" class="chip' + (state.avoidConflict ? " is-on" : "") + '" data-action="avoid-conflict">避开冲突</button></div>' +
+        '<div class="course-list">' + (courses.length ? courses.map(courseCardA).join("") : '<div class="empty-note">没有匹配的课程，换个关键词试试。</div>') + "</div>" +
+        '<div class="sidebar-foot"><a href="/">← 返回数据配置</a><br>数据更新于 ' + esc(DATA.updated_at) + ' · 已选方案保存在本机浏览器</div>' +
+      "</aside>" +
+      '<main class="main">' +
+        '<header class="topbar"><div><div class="eyebrow">' + esc(DATA.semester || "当前学期") + ' · 深圳技术大学</div><h1>我的选课工作台</h1><p class="subtitle">先在这里试排，满意后再去教务系统正式选课。</p></div>' +
+          '<div class="stats">' +
+            '<div class="stat"><span>已选课程</span><strong>' + selectedCourseCount() + '</strong><em>门</em></div>' +
+            '<div class="stat"><span>总学分</span><strong>' + totalCredits() + '</strong><em>分</em></div>' +
+            '<div class="stat' + (pairs.length ? " is-warn" : "") + '"><span>时间冲突</span><strong>' + pairs.length + '</strong><em>处</em></div>' +
+            '<div class="stat"><span>课程库</span><strong>' + DATA.total_courses + '</strong><em>门</em></div>' +
+          "</div></header>" +
+        (DATA.source === "archive"
+          ? '<div class="data-banner"><span>⚠</span><div>最新数据不可用或爬取失败，当前展示本地备份 <b>' + esc(DATA.file) + '</b>（' + esc(DATA.updated_at) + '）。<a href="/">返回配置页重新爬取</a></div></div>'
+          : "") +
+        conflictBannerA() +
+        '<section class="paper"><div class="paper-head"><h2>周课表</h2><div class="legend">' +
+          types.map((t) => '<span><i class="' + t.key + '"></i>' + esc(t.label) + "</span>").join("") +
+          '<span><i class="conflict"></i>冲突</span></div></div>' + renderNoTimeA() + renderTimetable() + "</section>" +
+      "</main>" +
+    "</div>";
+  }
+
+  function renderState(title, text, linkText) {
+    $("#app").innerHTML = '<div class="state-page"><div class="state-card"><h1>' + esc(title) + "</h1><p>" + esc(text) + "</p>" +
+      (linkText ? '<a href="/">' + esc(linkText) + "</a>" : "") + "</div></div>";
+  }
+
+  function render() {
+    const app = $("#app");
+    if (!app) return;
+    if (!DATA || !DATA.courses || !DATA.courses.length) {
+      renderState("本地暂无课程数据", "请先在配置页输入学号和密码完成一次爬取。", "返回配置页");
+      return;
+    }
+    app.innerHTML = renderA();
+    if (state.focusSearch) {
+      const input = $("[data-search]");
+      if (input) {
+        input.focus();
+        const len = input.value.length;
+        try { input.setSelectionRange(len, len); } catch (e) { /* ignore */ }
+      }
+      state.focusSearch = false;
+    }
+  }
+
+  function bindEvents() {
+    document.addEventListener("click", (event) => {
+      const actionEl = event.target.closest("[data-action]");
+      if (!actionEl) return;
+      const action = actionEl.dataset.action;
+      if (action === "type") {
+        state.type = actionEl.dataset.type;
+        render();
+        return;
+      }
+      if (action === "toggle-course") {
+        const code = actionEl.dataset.course;
+        if (state.expanded.has(code)) state.expanded.delete(code);
+        else state.expanded.add(code);
+        render();
+        return;
+      }
+      if (action === "toggle-class") {
+        selectClass(actionEl.dataset.classId);
+        return;
+      }
+      if (action === "free-only") {
+        state.freeOnly = !state.freeOnly;
+        render();
+        return;
+      }
+      if (action === "avoid-conflict") {
+        state.avoidConflict = !state.avoidConflict;
+        render();
+      }
+    });
+
+    document.addEventListener("input", (event) => {
+      const input = event.target.closest("[data-search]");
+      if (!input) return;
+      state.query = input.value;
+      state.focusSearch = true;
+      render();
+    });
+  }
+
+  function init() {
+    fetch("/api/data", { cache: "no-store" })
+      .then((resp) => {
+        if (!resp.ok) {
+          return resp.json().catch(() => ({})).then((body) => {
+            throw new Error(body.error || "无法加载课程数据");
+          });
+        }
+        return resp.json();
+      })
+      .then((data) => {
+        DATA = data;
+        COURSES = data.courses || [];
+        TYPE_MAP = {};
+        (data.types || []).forEach((t) => { TYPE_MAP[t.key] = t; });
+        CLASS_MAP = new Map();
+        COURSES.forEach((course) => {
+          course.classes.forEach((clazz) => {
+            clazz.course = course;
+            CLASS_MAP.set(clazz.id, clazz);
+          });
+        });
+        // 丢弃本地缓存中已不存在的教学班
+        state.selected = new Set(Array.from(state.selected).filter((id) => CLASS_MAP.has(id)));
+        saveSelected();
+        state.type = data.types && data.types.length ? data.types[0].key : null;
+        render();
+      })
+      .catch((err) => {
+        renderState("课程数据加载失败", err.message, "返回配置页");
+      });
+  }
+
+  bindEvents();
+  init();
+})();
+</script>
+</body>
+</html>

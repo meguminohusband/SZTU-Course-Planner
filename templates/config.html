@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>选课助手 · 数据配置</title>
+<style>
+  :root {
+    --ink: #1d2939;
+    --muted: #7d7464;
+    --paper: #fffdf8;
+    --bg: #ece7dc;
+    --line: #e0d8c8;
+    --green: #1f5e4f;
+    --green-soft: #e7f0ec;
+    --red: #c94b3f;
+    --red-soft: #fbecea;
+    --amber: #b9782f;
+    --shadow: 0 12px 32px rgba(72, 60, 42, .10);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(31, 94, 79, .10), transparent 60%),
+      radial-gradient(700px 420px at 100% 0%, rgba(185, 120, 47, .10), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 40px 20px 56px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 12px; flex: 0 0 auto;
+    background: linear-gradient(135deg, #1f5e4f, #3b8b73);
+    color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 18px;
+    box-shadow: 0 6px 16px rgba(31, 94, 79, .28);
+  }
+  .brand h1 { font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif; font-size: 22px; margin: 0; letter-spacing: .02em; }
+  .brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .card h2 { font-size: 15px; margin: 0 0 6px; }
+  .card .hint { color: var(--muted); font-size: 12.5px; line-height: 1.7; margin: 0 0 18px; }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12.5px; color: #5f5749; margin-bottom: 6px; font-weight: 600; }
+  .field input {
+    width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 11px;
+    padding: 11px 13px; font: inherit; font-size: 14px; color: var(--ink); outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(31, 94, 79, .12); }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  button {
+    font: inherit; font-size: 13.5px; font-weight: 650; border-radius: 11px;
+    padding: 11px 20px; cursor: pointer; border: 1px solid transparent;
+    transition: transform .1s, opacity .15s, background .15s;
+  }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: var(--green); color: #fff; box-shadow: 0 5px 14px rgba(31, 94, 79, .25); }
+  .btn-secondary { background: #fff; color: var(--green); border-color: #c9dcd5; }
+  .btn-secondary:hover:not(:disabled) { background: var(--green-soft); }
+
+  .notice {
+    margin-top: 16px; padding: 10px 13px; border-radius: 10px;
+    background: #f6f1e4; color: #6f6553; font-size: 12px; line-height: 1.7;
+  }
+
+  .status-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+    border-radius: 999px; font-size: 11.5px; font-weight: 650;
+    background: #efe8da; color: var(--muted);
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .badge.running { background: #eef4ff; color: #3a63b8; }
+  .badge.running .dot { animation: pulse 1s infinite; }
+  .badge.done { background: var(--green-soft); color: var(--green); }
+  .badge.error { background: var(--red-soft); color: var(--red); }
+  @keyframes pulse { 50% { opacity: .25; } }
+  .status-msg { margin: 10px 0 0; font-size: 13px; color: #4b4438; }
+  .status-error { margin: 8px 0 0; font-size: 12.5px; color: var(--red); }
+  .enter-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  .enter-link { display: inline-flex; align-items: center; text-decoration: none; }
+  .local-note { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 16px; }
+  .stat { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; background: #fff; }
+  .stat span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 3px; }
+  .stat strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .type-list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .type-list li { display: flex; justify-content: space-between; font-size: 12.5px; color: #5f5749; border-bottom: 1px dashed #ece5d6; padding-bottom: 6px; }
+  .type-list li:last-child { border-bottom: 0; }
+  .type-list b { font-variant-numeric: tabular-nums; color: var(--ink); }
+
+  .log-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .log-head h2 { margin: 0; }
+  .log-head span { font-size: 11.5px; color: var(--muted); }
+  pre.log {
+    margin: 0; height: 260px; overflow: auto; background: #1f2a37; color: #d9e2ec;
+    border-radius: 12px; padding: 14px 16px; font: 12px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  pre.log .t { color: #7f9ab5; }
+  pre.log .empty { color: #7b8794; }
+  .foot { text-align: center; color: var(--muted); font-size: 11.5px; line-height: 1.8; }
+  @media (max-width: 560px) {
+    .wrap { padding: 26px 16px 40px; }
+    .card { padding: 18px; border-radius: 15px; }
+    .actions button { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <div class="logo">选</div>
+    <div>
+      <h1>选课助手</h1>
+      <p>Data Configuration</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>账号配置</h2>
+    <p class="hint">使用本人教务系统账号登录，只读抓取课程列表，不会提交选课或修改任何数据。</p>
+    <form id="cred-form" autocomplete="on">
+      <div class="field">
+        <label for="username">学号</label>
+        <input id="username" name="username" type="text" inputmode="numeric" autocomplete="username" placeholder="请输入学号" required>
+      </div>
+      <div class="field">
+        <label for="password">教务系统密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="login-btn" type="submit">登录并爬取</button>
+        <button class="btn-secondary" id="refresh-btn" type="button" disabled>刷新数据</button>
+      </div>
+    </form>
+    <div class="notice">密码只保存在本机进程内存中，不写入磁盘、不记录到日志；关闭程序后需要重新输入。</div>
+  </section>
+
+  <section class="card">
+    <div class="status-head">
+      <h2>爬取状态</h2>
+      <span class="badge" id="badge"><span class="dot"></span><span id="badge-text">未开始</span></span>
+    </div>
+    <p class="status-msg" id="status-msg">尚未开始。填写账号后点击「登录并爬取」。</p>
+    <p class="status-error" id="status-error" hidden></p>
+    <div class="enter-row">
+      <a class="btn-primary enter-link" id="enter-btn" href="/app" hidden>进入选课界面 →</a>
+      <span class="local-note" id="local-note">正在检查本地数据…</span>
+    </div>
+    <div class="summary" id="summary" hidden>
+      <div class="stat"><span>教学班</span><strong id="stat-classes">0</strong></div>
+      <div class="stat"><span>课程</span><strong id="stat-courses">0</strong></div>
+      <div class="stat"><span>数据更新时间</span><strong id="stat-time" style="font-size:12px;font-weight:600;">—</strong></div>
+    </div>
+    <ul class="type-list" id="type-list" hidden></ul>
+  </section>
+
+  <section class="card">
+    <div class="log-head">
+      <h2>运行日志</h2>
+      <span>最近 400 行 · 每秒刷新</span>
+    </div>
+    <pre class="log" id="log"><span class="empty">等待任务开始…</span></pre>
+  </section>
+
+  <p class="foot">仅在本机 <code>127.0.0.1</code> 运行 · 数据以教务系统正式发布为准</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (sel) => document.querySelector(sel);
+  const form = $("#cred-form");
+  const loginBtn = $("#login-btn");
+  const refreshBtn = $("#refresh-btn");
+  const logEl = $("#log");
+  const badge = $("#badge");
+  const badgeText = $("#badge-text");
+  const statusMsg = $("#status-msg");
+  const statusError = $("#status-error");
+  const summaryEl = $("#summary");
+  const typeList = $("#type-list");
+  const enterBtn = $("#enter-btn");
+  const localNote = $("#local-note");
+
+  let running = false;
+  let hasCredentials = false;
+  let wasNearBottom = true;
+  let lastLogText = "";
+
+  const phaseLabels = { idle: "未开始", running: "爬取中", done: "已完成", error: "失败" };
+
+  async function post(path, body) {
+    const resp = await fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    });
+    let data = {};
+    try { data = await resp.json(); } catch (e) { /* ignore */ }
+    if (!resp.ok) throw new Error(data.error || "请求失败（HTTP " + resp.status + "）");
+    return data;
+  }
+
+  async function startWithCredentials(event) {
+    event.preventDefault();
+    const username = $("#username").value.trim();
+    const password = $("#password").value;
+    if (!username || !password) {
+      showError("请填写学号和密码");
+      return;
+    }
+    try {
+      await post("/api/crawl", { username, password });
+      hasCredentials = true;
+      showError("");
+      poll();
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+
+  async function refresh() {
+    try {
+      await post("/api/refresh");
+      showError("");
+      poll();
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+
+  function showError(message) {
+    statusError.hidden = !message;
+    statusError.textContent = message || "";
+  }
+
+  function render(state) {
+    running = !!state.running;
+    hasCredentials = !!state.has_credentials;
+    loginBtn.disabled = running;
+    refreshBtn.disabled = running || !hasCredentials;
+    refreshBtn.textContent = running ? "爬取中…" : "刷新数据";
+
+    const phase = state.phase || "idle";
+    badge.className = "badge " + phase;
+    badgeText.textContent = phaseLabels[phase] || phase;
+    statusMsg.textContent = state.message + (state.elapsed ? "（耗时 " + state.elapsed + " 秒）" : "");
+
+    if (state.error) showError(state.error);
+
+    const local = state.local_data || {};
+    if (local.available && !running) {
+      enterBtn.hidden = false;
+      enterBtn.href = "/app";
+      enterBtn.textContent = phase === "error"
+        ? "使用本地备份进入 →"
+        : phase === "done" ? "进入选课界面 →" : "使用本地数据进入 →";
+      localNote.textContent = "本地数据：" + local.time_text + " · " + local.classes + " 条教学班" +
+        (local.source === "archive" ? "（备份）" : "");
+    } else {
+      enterBtn.hidden = true;
+      localNote.textContent = local.available
+        ? "本地数据：" + local.time_text + " · 爬取完成后可进入"
+        : "本地暂无课程数据，请先登录并爬取。";
+    }
+
+    const summary = state.summary;
+    summaryEl.hidden = !summary;
+    typeList.hidden = !summary;
+    if (summary) {
+      $("#stat-classes").textContent = summary.classes;
+      $("#stat-courses").textContent = summary.courses;
+      $("#stat-time").textContent = state.data_time_text || "—";
+      typeList.innerHTML = "";
+      Object.entries(summary.types || {}).forEach(([label, count]) => {
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = label;
+        const value = document.createElement("b");
+        value.textContent = count;
+        li.append(name, value);
+        typeList.append(li);
+      });
+    } else if (state.data_time_text) {
+      $("#stat-time").textContent = state.data_time_text;
+    }
+
+    const logs = state.logs || [];
+    if (logs.length) {
+      logEl.innerHTML = logs.map((line) =>
+        '<span class="t">' + line.time + '</span>  ' + escapeHtml(line.text)
+      ).join("\n");
+    } else {
+      logEl.innerHTML = '<span class="empty">' + (running ? "正在启动…" : "等待任务开始…") + '</span>';
+    }
+
+    const text = logEl.textContent;
+    if (text !== lastLogText) {
+      lastLogText = text;
+      if (wasNearBottom) logEl.scrollTop = logEl.scrollHeight;
+    }
+  }
+
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  async function poll() {
+    try {
+      const resp = await fetch("/api/status", { cache: "no-store" });
+      if (resp.ok) render(await resp.json());
+    } catch (err) {
+      /* 服务暂时不可达时静默，下一次轮询重试 */
+    }
+  }
+
+  form.addEventListener("submit", startWithCredentials);
+  refreshBtn.addEventListener("click", refresh);
+  logEl.addEventListener("scroll", () => {
+    wasNearBottom = logEl.scrollHeight - logEl.scrollTop - logEl.clientHeight < 40;
+  });
+
+  poll();
+  setInterval(poll, 1000);
+})();
+</script>
+</body>
+</html>

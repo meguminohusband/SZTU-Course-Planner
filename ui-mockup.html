@@ -123,7 +123,7 @@
   .va .t-block.split-left .b-name, .va .t-block.split-right .b-name { font-size: 8.5px; }
   .va .t-block.split-left .b-meta, .va .t-block.split-right .b-meta,
   .va .t-block.split-left .b-weeks, .va .t-block.split-right .b-weeks { display: none; }
-  .va .no-time-card { margin-top: 14px; background: #fffdf8; border: 1px dashed #d8cdb9; border-radius: 14px; padding: 12px 14px; }
+  .va .no-time-card { margin: 0 0 12px; background: #f8f3e8; border: 1px dashed #d8cdb9; border-radius: 14px; padding: 11px 13px; }
   .va .no-time-card h3 { font-size: 10.5px; color: #8a7f6d; font-weight: 650; margin-bottom: 7px; }
   .va .no-time-list { display: flex; flex-wrap: wrap; gap: 6px; }
   .va .no-time-chip { background: #f3ede1; border: 1px solid #e5dccb; border-radius: 999px; padding: 5px 9px; font-size: 9.5px; color: #5d5649; display: flex; gap: 6px; align-items: center; }
@@ -680,7 +680,7 @@
   function renderNoTimeA() {
     const list = selectedClasses().filter((clazz) => !clazz.sessions || clazz.sessions.length === 0);
     if (!list.length) {
-      return '<div class="no-time-card"><h3>无固定时间的课程</h3><div class="no-time-empty">实习、实验、网课等没有固定上课时间的课程，会出现在这里。</div></div>';
+      return '<div class="no-time-card"><h3>无固定时间的课程</h3><div class="no-time-empty">实习、实验、网课等没有固定上课时间的课程，选中后会显示在这里。</div></div>';
     }
     return '<div class="no-time-card"><h3>无固定时间的课程（' + list.length + "）</h3><div class=\"no-time-list\">" +
       list.map((clazz) => '<span class="no-time-chip">' + esc(clazz.course.name) + " · " + esc(clazz.teacher) + '<button type="button" data-action="toggle-class" data-class-id="' + clazz.id + '" aria-label="移出">×</button></span>').join("") +
@@ -741,8 +741,7 @@
             '<div class="stat"><span>课程库</span><strong>877</strong><em>门</em></div>' +
           "</div></header>" +
         conflictBannerA() +
-        '<section class="paper"><div class="paper-head"><h2>周课表</h2><div class="legend"><span><i class="plan"></i>计划内</span><span><i class="cross"></i>跨专业</span><span><i class="public"></i>公选</span><span><i class="conflict"></i>冲突</span></div></div>' + renderTimetable("va") + "</section>" +
-        renderNoTimeA() +
+        '<section class="paper"><div class="paper-head"><h2>周课表</h2><div class="legend"><span><i class="plan"></i>计划内</span><span><i class="cross"></i>跨专业</span><span><i class="public"></i>公选</span><span><i class="conflict"></i>冲突</span></div></div>' + renderNoTimeA() + renderTimetable("va") + "</section>" +
       "</main>" +
     "</div>";
   }
