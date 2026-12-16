@@ -162,71 +162,69 @@
   .va .auto-entry { border: 0; border-radius: 12px; background: #1f5e4f; color: #fff; font-size: 14px; font-weight: 700; padding: 13px 24px; box-shadow: 0 6px 18px rgba(31, 94, 79, .28); white-space: nowrap; letter-spacing: .02em; }
   .va .auto-entry:hover { background: #184a3e; }
 
-  .auto-modal { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: center; align-items: flex-start; padding: 24px 16px; overflow-y: auto; }
-  .auto-backdrop { position: fixed; inset: 0; background: rgba(29, 41, 57, .32); }
-  .auto-panel { position: relative; z-index: 1; width: min(760px, 100%); background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 48px rgba(40, 34, 24, .28); padding: 18px; }
-  .auto-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 4px; }
-  .auto-head h2 { font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif; font-size: 19px; }
-  .auto-head p { font-size: 10.5px; color: #8c8273; margin-top: 4px; line-height: 1.55; }
-  .auto-close { border: 0; background: #f1ebde; color: #6f6553; width: 28px; height: 28px; border-radius: 999px; font-size: 15px; flex: 0 0 auto; }
-  .auto-section { margin-top: 14px; }
-  .auto-section > h3 { font-size: 12px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .auto-group { border: 1px solid #e6dfd1; border-radius: 12px; background: #fff; padding: 10px 11px; margin-bottom: 8px; }
-  .auto-group-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .auto-group-title { font-size: 12px; font-weight: 700; line-height: 1.4; }
-  .auto-group-title .course-code { display: inline; margin-left: 4px; font-size: 8.5px; color: #a09786; letter-spacing: .06em; font-weight: 500; }
-  .auto-type-tag { display: inline-block; font-size: 8.5px; padding: 2px 6px; border-radius: 999px; background: #eef5f1; color: #1f5e4f; margin-left: 5px; vertical-align: 1px; font-weight: 500; }
+  .auto-modal { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: center; align-items: flex-start; padding: 28px 16px 40px; overflow-y: auto; }
+  .auto-backdrop { position: fixed; inset: 0; background: rgba(29, 41, 57, .38); backdrop-filter: blur(2px); }
+  .auto-panel { position: relative; z-index: 1; width: min(840px, 100%); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 64px rgba(40, 34, 24, .3); padding: 24px; }
+  .auto-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .auto-head-title { display: flex; align-items: flex-start; gap: 12px; }
+  .auto-head-badge { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #1f5e4f, #3b8b73); color: #fff; display: grid; place-items: center; font-size: 19px; flex: 0 0 auto; box-shadow: 0 6px 16px rgba(31, 94, 79, .25); }
+  .auto-head h2 { font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif; font-size: 22px; line-height: 1.2; }
+  .auto-head p { font-size: 11.5px; color: #8c8273; margin-top: 5px; line-height: 1.6; }
+  .auto-close { border: 0; background: #f1ebde; color: #6f6553; width: 32px; height: 32px; border-radius: 999px; font-size: 17px; flex: 0 0 auto; }
+  .auto-running-banner { margin-top: 14px; background: #fbf1e3; border: 1px solid #e8d2ad; color: #7d5220; border-radius: 12px; padding: 10px 12px; font-size: 11.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .auto-running-banner .auto-btn { padding: 7px 12px; font-size: 11px; }
+  .auto-section { margin-top: 16px; background: #fff; border: 1px solid #e6dfd1; border-radius: 14px; padding: 14px 16px; }
+  .auto-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .auto-section-head h3 { font-size: 13px; font-weight: 700; margin: 0; }
+  .auto-section-hint { font-size: 10px; color: #9a9080; }
+  .auto-group { border: 1px solid #e6dfd1; border-radius: 12px; background: #fdfbf6; padding: 12px 13px; margin-bottom: 10px; }
+  .auto-group:last-child { margin-bottom: 0; }
+  .auto-group-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .auto-group-title { font-size: 13px; font-weight: 700; line-height: 1.45; }
+  .auto-group-title .course-code { display: inline; margin-left: 5px; font-size: 9px; color: #a09786; letter-spacing: .06em; font-weight: 500; }
+  .auto-type-tag { display: inline-block; font-size: 9px; padding: 2px 7px; border-radius: 999px; background: #eef5f1; color: #1f5e4f; margin-left: 6px; vertical-align: 1px; font-weight: 500; }
   .auto-type-tag.amber { background: #fbf1e3; color: #8f5a1e; }
   .auto-type-tag.purple { background: #f0ecf8; color: #5a4a92; }
   .auto-type-tag.blue { background: #e8f2f4; color: #2c5d6b; }
-  .auto-mini-btns { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
-  .auto-mini-btn { border: 1px solid #ddd5c5; background: #fffdf8; color: #6f6553; border-radius: 8px; padding: 3px 7px; font-size: 9px; }
+  .auto-mini-btns { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  .auto-mini-btn { border: 1px solid #ddd5c5; background: #fffdf8; color: #6f6553; border-radius: 8px; padding: 5px 9px; font-size: 10px; }
   .auto-mini-btn.danger { color: #a44a3e; border-color: #eccec9; }
   .auto-mini-btn:disabled { opacity: .38; cursor: default; }
-  .auto-class { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #f8f4eb; border: 1px solid #eee7d9; border-radius: 9px; padding: 6px 8px; margin-top: 6px; }
-  .auto-class-main { min-width: 0; font-size: 10.5px; }
+  .auto-class { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #f8f4eb; border: 1px solid #eee7d9; border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
+  .auto-class-main { min-width: 0; font-size: 11.5px; }
   .auto-class-main b { font-weight: 650; }
-  .auto-class-meta { font-size: 9px; color: #8a8171; margin-top: 2px; line-height: 1.45; }
-  .auto-class-order { color: #a09786; font-size: 9px; margin-right: 4px; }
-  .auto-add-row { display: flex; gap: 6px; margin-top: 7px; }
-  .auto-add-row select { flex: 1; min-width: 0; border: 1px solid #ddd5c5; border-radius: 8px; padding: 5px 7px; font-size: 10px; background: #fffdf8; color: #4b463c; }
-  .auto-empty { border: 1px dashed #d8cdb9; border-radius: 12px; padding: 14px; text-align: center; font-size: 10.5px; color: #8a7f6d; background: #f8f3e8; line-height: 1.6; }
-  .auto-settings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .auto-field { display: flex; flex-direction: column; gap: 3px; font-size: 9.5px; color: #7d7464; }
-  .auto-field input, .auto-field select { border: 1px solid #ddd5c5; border-radius: 8px; background: #fffdf8; padding: 6px 8px; font-size: 10.5px; color: #2b2a26; width: 100%; }
-  .auto-advanced { margin-top: 8px; font-size: 10px; color: #7d7464; }
+  .auto-class-meta { font-size: 10px; color: #8a8171; margin-top: 3px; line-height: 1.5; }
+  .auto-class-order { color: #a09786; font-size: 10px; margin-right: 5px; }
+  .auto-add-row { display: flex; gap: 8px; margin-top: 9px; }
+  .auto-add-row select { flex: 1; min-width: 0; border: 1px solid #ddd5c5; border-radius: 9px; padding: 7px 9px; font-size: 11px; background: #fffdf8; color: #4b463c; }
+  .auto-empty { border: 1px dashed #d8cdb9; border-radius: 12px; padding: 18px; text-align: center; font-size: 11.5px; color: #8a7f6d; background: #f8f3e8; line-height: 1.7; }
+  .auto-settings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .auto-field { display: flex; flex-direction: column; gap: 5px; font-size: 10.5px; color: #7d7464; }
+  .auto-field input, .auto-field select { border: 1px solid #ddd5c5; border-radius: 9px; background: #fffdf8; padding: 8px 10px; font-size: 12px; color: #2b2a26; width: 100%; }
+  .auto-time-pair { display: flex; align-items: center; gap: 6px; }
+  .auto-time-pair input { flex: 1; min-width: 0; }
+  .auto-time-pair span { color: #a09887; flex: 0 0 auto; }
+  .auto-advanced { margin-top: 12px; font-size: 11px; color: #7d7464; }
   .auto-advanced summary { cursor: pointer; }
-  .auto-advanced .auto-settings-grid { margin-top: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .auto-note { font-size: 9.5px; color: #8a7f6d; line-height: 1.6; margin-top: 6px; }
-  .auto-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
-  .auto-btn { border: 1px solid #d8d0c1; background: #fff; color: #4b463c; border-radius: 999px; padding: 8px 14px; font-size: 11px; font-weight: 600; }
-  .auto-btn.primary { background: #1f5e4f; border-color: #1f5e4f; color: #fff; }
+  .auto-advanced .auto-settings-grid { margin-top: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .auto-note { font-size: 10.5px; color: #8a7f6d; line-height: 1.65; margin-top: 8px; }
+  .auto-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+  .auto-btn { border: 1px solid #d8d0c1; background: #fff; color: #4b463c; border-radius: 11px; padding: 10px 18px; font-size: 12px; font-weight: 650; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .auto-btn.primary { background: #1f5e4f; border-color: #1f5e4f; color: #fff; box-shadow: 0 4px 12px rgba(31, 94, 79, .22); }
   .auto-btn.danger { color: #b53a30; border-color: #ecc8c2; }
   .auto-btn.warn { background: #b9782f; border-color: #b9782f; color: #fff; }
-  .auto-btn:disabled { opacity: .45; cursor: default; }
-  .auto-flash { font-size: 10px; color: #b53a30; margin-top: 6px; line-height: 1.5; }
-  .auto-confirm { margin-top: 8px; background: #fbece9; border: 1px solid #ecc8c2; border-radius: 10px; padding: 9px 10px; font-size: 10px; color: #7d2c25; line-height: 1.55; }
-  .auto-status-box { border: 1px solid #e6dfd1; border-radius: 12px; background: #fff; padding: 10px; }
-  .auto-phase-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 11px; font-weight: 650; flex-wrap: wrap; }
-  .auto-phase-row span { font-size: 9.5px; font-weight: 500; color: #8a8171; font-variant-numeric: tabular-nums; }
-  .auto-target-state { margin-top: 7px; display: grid; gap: 5px; }
-  .auto-state-row { background: #f8f4eb; border: 1px solid #eee7d9; border-radius: 9px; padding: 6px 8px; font-size: 10px; }
-  .auto-state-row.is-success { background: #edf6f1; border-color: #a9cdbd; color: #1f5e4f; }
-  .auto-state-row.is-failed { background: #fbe9e6; border-color: #ecc8c2; color: #a33a30; }
-  .auto-state-row.is-removed { background: #f3efe6; border-color: #d8cdb9; color: #7a7264; }
-  .auto-state-line { font-size: 9px; color: #6f685b; margin-top: 2px; line-height: 1.5; }
-  .auto-state-row.is-success .auto-state-line { color: #2c6654; }
-  .auto-logs { margin-top: 8px; background: #2a241c; color: #f2eadb; border-radius: 10px; padding: 8px 9px; max-height: 170px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; line-height: 1.65; }
-  .auto-logs div { white-space: pre-wrap; word-break: break-word; }
-  .auto-logs .t { color: #b7aa92; margin-right: 5px; }
-  .auto-verify { margin-top: 6px; border: 1px solid #e6dfd1; border-radius: 10px; background: #f8f4eb; padding: 8px 9px; font-size: 9.5px; color: #5d5649; line-height: 1.6; }
+  .auto-btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
+  .auto-flash { font-size: 11px; color: #b53a30; margin-top: 8px; line-height: 1.6; }
+  .auto-confirm { margin-top: 10px; background: #fbece9; border: 1px solid #ecc8c2; border-radius: 11px; padding: 12px 13px; font-size: 11.5px; color: #7d2c25; line-height: 1.65; }
+  .auto-verify { margin-top: 10px; border: 1px solid #e6dfd1; border-radius: 11px; background: #f8f4eb; padding: 11px 12px; font-size: 11px; color: #5d5649; line-height: 1.7; }
   .auto-verify b { color: #2c3e35; }
   .auto-verify .bad { color: #b53a30; }
   .auto-verify .good { color: #25604b; }
   @media (max-width: 640px) {
     .auto-modal { padding: 0; align-items: stretch; }
-    .auto-panel { border-radius: 0; border: 0; min-height: 100vh; padding: 14px 12px 28px; width: 100%; }
-    .auto-settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .auto-panel { border-radius: 0; border: 0; min-height: 100vh; padding: 16px 14px 30px; width: 100%; }
+    .auto-settings-grid, .auto-advanced .auto-settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .auto-head-badge { display: none; }
   }
 
   .state-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
@@ -290,17 +288,10 @@
     schedule_end: "22:00",
     oper_overrides: { "跨专业选课": "fawxkOper", "实验选课": "syxkOper" }
   };
-  const AUTO_PHASES = {
-    idle: "尚未开始", login: "登录中", batch: "获取批次", monitoring: "监控批次",
-    entering: "进入选课页", running: "抢课中", cooldown: "冷却中",
-    waiting: "等待时间窗口", done: "已完成", stopped: "已停止", error: "出错"
-  };
-
   let DATA = null;
   let COURSES = [];
   let CLASS_MAP = new Map();
   let TYPE_MAP = {};
-  let AUTO_TIMER = null;
 
   const state = {
     type: null,
@@ -315,7 +306,8 @@
     autoOpen: false,
     autoTargets: loadAutoTargets(),
     autoSettings: loadAutoSettings(),
-    autoStatus: null,
+    autoRunning: false,
+    autoTaskMessage: "",
     autoVerify: null,
     autoVerifyBusy: false,
     autoConfirm: false,
@@ -741,13 +733,15 @@
       '<div class="auto-modal" role="dialog" aria-modal="true" aria-label="自动选课">' +
         '<div class="auto-backdrop" data-action="auto-close"></div>' +
         '<div class="auto-panel">' +
-          '<div class="auto-head"><div><h2>自动选课</h2>' +
-            "<p>把已选方案交给后台自动提交。仅在本机运行，凭据只保存在当前服务进程内存；不会自动退课。</p></div>" +
+          '<div class="auto-head"><div class="auto-head-title"><div class="auto-head-badge">⚡</div><div><h2>自动选课</h2>' +
+            "<p>确认目标教学班和运行参数后开始抢课。点击开始后会进入独立任务页面查看实时进度与日志；凭据只保存在当前服务进程内存，不会自动退课。</p></div></div>" +
             '<button type="button" class="auto-close" data-action="auto-close" aria-label="关闭">×</button></div>' +
-          '<section class="auto-section"><h3><span>目标课程</span>' +
-            '<button type="button" class="auto-mini-btn" data-action="auto-import">从已选方案导入（覆盖）</button></h3>' +
+          '<div id="auto-run-banner"></div>' +
+          '<section class="auto-section"><div class="auto-section-head"><h3>目标课程</h3>' +
+            '<button type="button" class="auto-mini-btn" data-action="auto-import">从已选方案导入（覆盖）</button></div>' +
             '<div id="auto-targets"></div></section>' +
-          '<section class="auto-section"><h3>运行设置</h3>' +
+          '<section class="auto-section"><div class="auto-section-head"><h3>运行设置</h3>' +
+            '<span class="auto-section-hint">同课程多个备选会并发尝试，任意一个成功即算该课程完成</span></div>' +
             '<div class="auto-settings-grid">' +
               '<label class="auto-field">运行模式<select data-auto-setting="mode">' +
                 '<option value="scavenge"' + (mode === "scavenge" ? " selected" : "") + ">捡漏模式（当前批次轮询）</option>" +
@@ -757,10 +751,11 @@
               '<label class="auto-field">最大并发<input data-auto-setting="max_workers" type="number" min="1" max="32" value="' + esc(s.max_workers) + '"></label>' +
               '<label class="auto-field">冷却下限（秒）<input data-auto-setting="cool_min" type="number" min="1" max="600" value="' + esc(s.cool_min) + '"></label>' +
               '<label class="auto-field">冷却上限（秒）<input data-auto-setting="cool_max" type="number" min="1" max="600" value="' + esc(s.cool_max) + '"></label>' +
-            "</div>" +
-            '<div class="auto-settings-grid" style="margin-top:8px">' +
-              '<label class="auto-field">时间窗口开始<input data-auto-setting="schedule_start" type="text" value="' + esc(s.schedule_start) + '" placeholder="09:00"></label>' +
-              '<label class="auto-field">时间窗口结束<input data-auto-setting="schedule_end" type="text" value="' + esc(s.schedule_end) + '" placeholder="22:00"></label>' +
+              '<label class="auto-field">时间窗口（开始 – 结束）<span class="auto-time-pair">' +
+                '<input data-auto-setting="schedule_start" type="text" value="' + esc(s.schedule_start) + '" placeholder="09:00">' +
+                "<span>–</span>" +
+                '<input data-auto-setting="schedule_end" type="text" value="' + esc(s.schedule_end) + '" placeholder="22:00">' +
+              "</span></label>" +
             "</div>" +
             '<details class="auto-advanced"><summary>高级：未验证通道的提交端点</summary>' +
               '<div class="auto-settings-grid">' +
@@ -769,25 +764,25 @@
               "</div>" +
               '<div class="auto-note">仅当「只读自检」或选课开放后抓包确认端点名与候选不同时修改；留空则使用候选默认值。</div>' +
             "</details>" +
-            '<div class="auto-note">这是真实提交选课：开始前会再次确认。「初选抽签」阶段提交无效，仅抢选/补选阶段适用。点击停止后已发出的请求可能仍会完成。</div>' +
+            '<div class="auto-note">这是真实提交选课：开始前会再次确认。「初选抽签」阶段提交无效，仅抢选/补选阶段适用。</div>' +
           "</section>" +
           '<div class="auto-actions">' +
+            '<button type="button" class="auto-btn primary" id="auto-start-btn" data-action="auto-start">开始抢课</button>' +
             '<button type="button" class="auto-btn" id="auto-verify-btn" data-action="auto-verify">只读自检</button>' +
-            '<button type="button" class="auto-btn primary" id="auto-start-btn" data-action="auto-start">开始自动选课</button>' +
-            '<button type="button" class="auto-btn danger" id="auto-stop-btn" data-action="auto-stop">停止</button>' +
+            '<a class="auto-btn" href="/selection">查看任务状态</a>' +
             '<button type="button" class="auto-btn" data-action="auto-close">关闭</button>' +
           "</div>" +
           '<div id="auto-flash"></div>' +
           '<div id="auto-confirm"></div>' +
           '<div id="auto-verify"></div>' +
-          '<section class="auto-section"><h3>运行状态</h3><div id="auto-status"></div></section>' +
         "</div>" +
       "</div>";
     renderAutoTargets();
     renderAutoVerify();
     renderAutoConfirm();
     renderAutoFlash();
-    renderAutoStatus();
+    renderAutoRunBanner();
+    updateAutoButtons();
   }
 
   function renderAutoFlash() {
@@ -800,17 +795,17 @@
     const el = document.getElementById("auto-confirm");
     if (!el) return;
     const btn = document.getElementById("auto-start-btn");
-    if (btn) btn.textContent = state.autoConfirm ? "确认开始" : "开始自动选课";
+    if (btn) btn.textContent = state.autoConfirm ? "确认开始" : "开始抢课";
     if (!state.autoConfirm) {
       el.innerHTML = "";
       return;
     }
     const totalGroups = state.autoTargets.length;
     const totalClasses = state.autoTargets.reduce((n, g) => n + g.classes.length, 0);
-    el.innerHTML = '<div class="auto-confirm"><b>确认开始自动选课？</b><br>将用当前账号真实向教务系统提交选课请求：' +
+    el.innerHTML = '<div class="auto-confirm"><b>确认开始抢课？</b><br>将用当前账号真实向教务系统提交选课请求：' +
       totalGroups + " 门课程 / " + totalClasses + " 个教学班。任意一个教学班成功即视为该课程完成；" +
       "本工具不会自动退课，停止后已发出的请求仍可能完成。" +
-      '<div style="margin-top:6px"><button type="button" class="auto-btn warn" data-action="auto-start">确认开始</button> ' +
+      '<div style="margin-top:8px"><button type="button" class="auto-btn warn" data-action="auto-start">确认开始抢课</button> ' +
       '<button type="button" class="auto-btn" data-action="auto-confirm-cancel">取消</button></div></div>';
   }
 
@@ -846,70 +841,26 @@
       "，未提交选课）<div>页面操作名：" + esc(ops) + "</div>" + rows + logHtml + "</div>";
   }
 
-  function renderAutoStatus() {
-    const el = document.getElementById("auto-status");
+  function renderAutoRunBanner() {
+    const el = document.getElementById("auto-run-banner");
     if (!el) return;
-    const st = state.autoStatus;
-    if (!st) {
-      el.innerHTML = '<div class="auto-status-box"><div class="auto-phase-row"><b>尚未获取状态</b></div></div>';
-      updateAutoButtons();
+    if (!state.autoRunning) {
+      el.innerHTML = "";
       return;
     }
-    const phase = AUTO_PHASES[st.phase] || st.phase || "尚未开始";
-    const phaseDetail = st.message && st.message !== phase ? " · " + st.message : "";
-    const counts = st.total ? "成功 " + st.success_count + " / " + st.total + " 门" : "";
-    const metaParts = [];
-    if (st.batch_id) metaParts.push("批次 " + st.batch_id);
-    if (st.mode) metaParts.push(st.mode === "monitor" ? "首抢" : "捡漏");
-    if (counts) metaParts.push(counts);
-    if (st.elapsed != null && !st.running) metaParts.push("耗时 " + st.elapsed + " 秒");
-    const groupRows = (st.groups || []).map((g) => {
-      const cls = g.status === "success" ? " is-success" : (g.status === "failed" ? " is-failed" : (g.status === "removed" ? " is-removed" : ""));
-      let label = "待抢";
-      if (g.status === "success") {
-        const winner = (g.classes || []).find((cl) => cl.id === g.winner);
-        label = "已选上" + (winner ? "：" + (classSection(winner) || winner.teacher || "") : "");
-      } else if (g.status === "failed") {
-        label = "通道失败";
-      } else if (g.status === "removed") {
-        label = "已移除";
-      }
-      const classLines = (g.classes || []).map((cl) => {
-        const name = classSection(cl) || cl.teacher || cl.id;
-        return esc(name) + (cl.message ? "：" + esc(cl.message) : "");
-      }).join(" ｜ ");
-      return '<div class="auto-state-row' + cls + '"><b>' + esc(g.name) + "</b> · " + esc(label) +
-        (g.message && (g.status === "failed" || g.status === "removed") ? " · " + esc(g.message) : "") +
-        '<div class="auto-state-line">' + classLines + "</div></div>";
-    }).join("");
-    const logs = (st.logs || []).map((line) =>
-      '<div><span class="t">' + esc(line.time) + "</span>" + esc(line.text) + "</div>"
-    ).join("");
-    const credentialNote = st.has_credentials === false
-      ? '<div class="auto-note" style="color:#b53a30">当前服务内存中没有登录凭据：请先回配置页填写学号密码并完成一次爬取/登录。</div>'
-      : "";
-    el.innerHTML = '<div class="auto-status-box"><div class="auto-phase-row"><b>' +
-      esc(phase) + esc(phaseDetail) + "</b><span>" +
-      esc(metaParts.join(" · ")) + "</span></div>" + credentialNote +
-      (groupRows ? '<div class="auto-target-state">' + groupRows + "</div>" : "") +
-      (logs ? '<div class="auto-logs" id="auto-logs">' + logs + "</div>" : "") +
-      "</div>";
-    const logBox = document.getElementById("auto-logs");
-    if (logBox) logBox.scrollTop = logBox.scrollHeight;
-    updateAutoButtons();
+    el.innerHTML = '<div class="auto-running-banner"><span>当前已有抢课任务在运行' +
+      (state.autoTaskMessage ? "：" + esc(state.autoTaskMessage) : "") + "</span>" +
+      '<a class="auto-btn warn" href="/selection">前往任务页面 →</a></div>';
   }
 
   function updateAutoButtons() {
-    const st = state.autoStatus || {};
     const startBtn = document.getElementById("auto-start-btn");
-    const stopBtn = document.getElementById("auto-stop-btn");
     const verifyBtn = document.getElementById("auto-verify-btn");
     if (startBtn) {
-      startBtn.disabled = !!st.running;
-      startBtn.textContent = state.autoConfirm ? "确认开始" : "开始自动选课";
+      startBtn.disabled = state.autoRunning;
+      startBtn.textContent = state.autoConfirm ? "确认开始" : "开始抢课";
     }
-    if (stopBtn) stopBtn.disabled = !st.running;
-    if (verifyBtn) verifyBtn.disabled = !!st.running || state.autoVerifyBusy;
+    if (verifyBtn) verifyBtn.disabled = state.autoRunning || state.autoVerifyBusy;
   }
 
   function readAutoSettingsForm() {
@@ -944,35 +895,19 @@
     return s;
   }
 
-  function applyRemovedTargetsFromStatus(st) {
-    if (!st || !Array.isArray(st.groups)) return;
-    const removedIds = new Set();
-    st.groups.forEach((group) => {
-      (group.classes || []).forEach((clazz) => {
-        if (clazz.status === "removed" || group.status === "removed") removedIds.add(clazz.id);
-      });
-    });
-    if (!removedIds.size) return;
-    let changed = false;
-    state.autoTargets = state.autoTargets.map((group) => {
-      const classes = group.classes.filter((id) => !removedIds.has(id));
-      if (classes.length !== group.classes.length) changed = true;
-      return { kch: group.kch, classes: classes };
-    }).filter((group) => group.classes.length > 0);
-    if (changed) {
-      saveAutoTargets();
-      if (state.autoOpen) renderAutoTargets();
-    }
-  }
-
-  async function fetchAutoStatus() {
-    if (!state.autoOpen) return;
+  async function fetchAutoTaskState() {
     try {
       const data = await requestJson("/api/selection/status");
-      state.autoStatus = data;
-      applyRemovedTargetsFromStatus(data);
-      renderAutoStatus();
-    } catch (e) { /* 轮询失败时保留上次状态 */ }
+      state.autoRunning = !!data.running;
+      state.autoTaskMessage = data.message || "";
+    } catch (e) {
+      state.autoRunning = false;
+      state.autoTaskMessage = "";
+    }
+    if (state.autoOpen) {
+      renderAutoRunBanner();
+      updateAutoButtons();
+    }
   }
 
   async function verifyAutoSelection() {
@@ -1014,21 +949,10 @@
         body: JSON.stringify({ groups: groups, settings: settings })
       });
       state.autoConfirm = false;
-      renderAutoConfirm();
-      await fetchAutoStatus();
+      window.location.href = "/selection";
     } catch (err) {
       state.autoFlash = err.message || "启动失败";
       renderAutoConfirm();
-      renderAutoFlash();
-    }
-  }
-
-  async function stopAutoSelection() {
-    try {
-      await requestJson("/api/selection/stop", { method: "POST" });
-      await fetchAutoStatus();
-    } catch (err) {
-      state.autoFlash = err.message || "停止失败";
       renderAutoFlash();
     }
   }
@@ -1043,18 +967,12 @@
     state.autoFlash = "";
     state.autoVerify = null;
     renderAutoModal();
-    fetchAutoStatus();
-    if (AUTO_TIMER) clearInterval(AUTO_TIMER);
-    AUTO_TIMER = setInterval(fetchAutoStatus, 1000);
+    fetchAutoTaskState();
   }
 
   function closeAutoModal() {
     state.autoOpen = false;
     state.autoConfirm = false;
-    if (AUTO_TIMER) {
-      clearInterval(AUTO_TIMER);
-      AUTO_TIMER = null;
-    }
     const root = document.getElementById("auto-modal");
     if (root) root.innerHTML = "";
   }
@@ -1134,6 +1052,7 @@
     }
     if (action === "auto-verify") { verifyAutoSelection(); return; }
     if (action === "auto-start") {
+      if (state.autoRunning) return;
       if (state.autoConfirm) startAutoSelection();
       else {
         state.autoConfirm = true;
@@ -1148,7 +1067,6 @@
       renderAutoConfirm();
       return;
     }
-    if (action === "auto-stop") { stopAutoSelection(); return; }
   }
 
   function slotOverlap(a, b) {

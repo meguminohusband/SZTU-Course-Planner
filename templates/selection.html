@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>自动选课任务</title>
+<style>
+  :root {
+    --ink: #1d2939;
+    --muted: #8a8171;
+    --paper: #fffdf8;
+    --bg: #ece7dc;
+    --line: #e4dccb;
+    --green: #1f5e4f;
+    --green-soft: #edf6f1;
+    --amber: #b9782f;
+    --amber-soft: #fbf1e3;
+    --red: #c94b3f;
+    --red-soft: #fbece9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(31, 94, 79, .10), transparent 60%),
+      radial-gradient(700px 420px at 100% 0%, rgba(185, 120, 47, .10), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; cursor: pointer; }
+  a { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 56px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #1f5e4f, #3b8b73); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 18px; box-shadow: 0 6px 16px rgba(31, 94, 79, .25); flex: 0 0 auto; }
+  .brand h1 { font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif; font-size: 22px; letter-spacing: .01em; }
+  .brand p { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .btn { border: 1px solid #d8d0c1; background: #fffdf8; color: #4b463c; border-radius: 11px; padding: 10px 16px; font-size: 12px; font-weight: 650; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+  .btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn.danger { background: #fff; border-color: #ecc8c2; color: #b53a30; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 24px rgba(74, 62, 44, .06); padding: 20px; }
+  .card + .card { margin-top: 16px; }
+  .empty { text-align: center; padding: 44px 20px; }
+  .empty h2 { font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif; font-size: 22px; margin-bottom: 8px; }
+  .empty p { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+  .hero { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .hero-main { min-width: 0; flex: 1; }
+  .phase-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .phase-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+  .phase-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+  .phase-badge.is-live::before { animation: pulse 1.2s ease-in-out infinite; }
+  .phase-badge.is-warn { background: var(--amber-soft); color: #8f5a1e; }
+  .phase-badge.is-bad { background: var(--red-soft); color: #a33a30; }
+  .phase-badge.is-idle { background: #f1ebde; color: #7a7264; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.78); } }
+  .hero-msg { font-size: 12px; color: #6f685b; line-height: 1.6; margin-top: 10px; word-break: break-word; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .meta-chip { background: #f8f4eb; border: 1px solid #eee7d9; border-radius: 10px; padding: 7px 11px; font-size: 10.5px; color: #7d7464; font-variant-numeric: tabular-nums; }
+  .meta-chip b { color: #2c3e35; font-weight: 700; }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .warn-line { margin-top: 12px; background: var(--red-soft); border: 1px solid #ecc8c2; color: #a33a30; border-radius: 10px; padding: 9px 11px; font-size: 11px; line-height: 1.6; }
+  .section-title { font-size: 13px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .section-title span { font-size: 10px; color: var(--muted); font-weight: 500; }
+  .group-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .group-card { border: 1px solid #e6dfd1; border-radius: 14px; background: #fff; padding: 13px 14px; }
+  .group-card.is-success { border-color: #a9cdbd; background: #f7fbf9; }
+  .group-card.is-removed { background: #f8f4eb; border-style: dashed; }
+  .group-card.is-failed { border-color: #ecc8c2; background: #fef8f7; }
+  .group-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .group-name { font-size: 13px; font-weight: 700; line-height: 1.45; }
+  .group-tags { margin-top: 4px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag { display: inline-block; font-size: 9px; padding: 2px 7px; border-radius: 999px; background: #eef5f1; color: #1f5e4f; font-weight: 500; }
+  .tag.amber { background: #fbf1e3; color: #8f5a1e; }
+  .tag.purple { background: #f0ecf8; color: #5a4a92; }
+  .tag.blue { background: #e8f2f4; color: #2c5d6b; }
+  .tag.gray { background: #f1ebde; color: #7a7264; }
+  .state-badge { font-size: 10px; font-weight: 650; padding: 4px 9px; border-radius: 999px; white-space: nowrap; background: #f1ebde; color: #7a7264; }
+  .state-badge.success { background: #dff0e8; color: var(--green); }
+  .state-badge.removed { background: #ece7dc; color: #7a7264; }
+  .state-badge.failed { background: var(--red-soft); color: #a33a30; }
+  .group-msg { font-size: 10.5px; color: #8a8171; line-height: 1.55; margin-top: 6px; }
+  .cl-list { margin-top: 10px; display: grid; gap: 6px; }
+  .cl { border: 1px solid #eee7d9; background: #f8f4eb; border-radius: 10px; padding: 7px 9px; font-size: 11px; line-height: 1.5; }
+  .cl-main { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .cl b { font-weight: 650; }
+  .cl-meta { font-size: 10px; color: #8a8171; }
+  .cl-msg { font-size: 10px; color: #9a9080; margin-top: 2px; }
+  .cl.is-success { background: #edf6f1; border-color: #a9cdbd; color: var(--green); }
+  .cl.is-success .cl-meta, .cl.is-success .cl-msg { color: #2c6654; }
+  .cl.is-removed { opacity: .62; border-style: dashed; background: #f3efe6; }
+  .cl.is-removed b { text-decoration: line-through; font-weight: 550; }
+  .cl.is-removed .cl-msg { color: #8a8171; }
+  .logs-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .logs-head h2 { font-size: 13px; font-weight: 700; }
+  .logs-head span { font-size: 10px; color: var(--muted); }
+  .logs { background: #2a241c; color: #f2eadb; border-radius: 12px; padding: 12px 14px; height: 290px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.75; }
+  .logs div { white-space: pre-wrap; word-break: break-word; }
+  .logs .t { color: #b7aa92; margin-right: 7px; }
+  .logs .empty-log { color: #b7aa92; font-style: italic; }
+  .foot { text-align: center; font-size: 10px; color: #a09786; margin-top: 18px; line-height: 1.6; }
+  @media (max-width: 720px) {
+    .wrap { padding: 18px 14px 40px; }
+    .group-grid { grid-template-columns: 1fr; }
+    .card { padding: 16px; border-radius: 15px; }
+    .hero-actions { width: 100%; }
+    .hero-actions .btn { flex: 1; }
+    .logs { height: 240px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">选</div>
+      <div>
+        <h1>自动选课任务</h1>
+        <p>实时进度与运行日志</p>
+      </div>
+    </div>
+    <a class="btn" href="/app">← 返回选课工作台</a>
+  </header>
+  <main id="root"><div class="card empty"><p>正在加载任务状态…</p></div></main>
+  <div class="foot">仅在本机运行 · 不会自动退课 · 抢课结果以教务系统为准</div>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+  const AUTO_TARGETS_KEY = "csclass.autoTargets.v1";
+  const PHASES = {
+    idle: "尚未开始", login: "登录中", batch: "获取批次", monitoring: "监控批次",
+    entering: "进入选课页", running: "抢课中", cooldown: "冷却中",
+    waiting: "等待时间窗口", done: "已完成", stopped: "已停止", error: "出错"
+  };
+  const TYPE_LABELS = {
+    "本学期计划选课": ["本学期计划", ""],
+    "专业内跨年级选课": ["跨年级", "amber"],
+    "公选课选课": ["公选课", "purple"],
+    "跨专业选课": ["跨专业", "amber"],
+    "实验选课": ["实验课", "blue"]
+  };
+  const DAYS = ["", "周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+  const state = { status: null, logFollow: true, stoppedBusy: false };
+
+  function classSection(clazz) {
+    const section = clazz.section || "";
+    if (!section || section.indexOf(",") !== -1) return "";
+    return section;
+  }
+
+  function sessionText(sessions) {
+    const labels = [];
+    (sessions || []).forEach((s) => {
+      let label = (DAYS[s.day] || "") + " " + s.start;
+      if (s.end > s.start) label += "-" + s.end;
+      if (label && labels.indexOf(label) === -1) labels.push(label);
+    });
+    return labels.join(" · ");
+  }
+
+  function formatElapsed(seconds) {
+    const total = Math.max(0, Math.round(seconds));
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return m ? m + " 分 " + s + " 秒" : s + " 秒";
+  }
+
+  function applyRemovedTargets(st) {
+    if (!st || !Array.isArray(st.groups)) return;
+    const removedIds = new Set();
+    st.groups.forEach((group) => {
+      (group.classes || []).forEach((clazz) => {
+        if (clazz.status === "removed" || group.status === "removed") removedIds.add(clazz.id);
+      });
+    });
+    if (!removedIds.size) return;
+    try {
+      const raw = JSON.parse(localStorage.getItem(AUTO_TARGETS_KEY) || "[]");
+      if (!Array.isArray(raw)) return;
+      let changed = false;
+      const next = raw.map((group) => {
+        const classes = (group.classes || []).filter((id) => !removedIds.has(id));
+        if (classes.length !== (group.classes || []).length) changed = true;
+        return { kch: group.kch, classes: classes };
+      }).filter((group) => group.classes.length > 0);
+      if (changed) localStorage.setItem(AUTO_TARGETS_KEY, JSON.stringify(next));
+    } catch (e) { /* ignore */ }
+  }
+
+  function renderEmpty(st) {
+    const cred = st && st.has_credentials === false
+      ? '<div class="warn-line">当前服务内存中没有登录凭据：请先在配置页填写学号密码并完成一次爬取/登录，再开始抢课。</div>'
+      : "";
+    $("#root").innerHTML = '<div class="card empty"><h2>暂无抢课任务</h2>' +
+      "<p>回到选课工作台，选好目标教学班后点击「自动选课」开始。</p>" +
+      '<a class="btn primary" href="/app">前往选课工作台</a>' + cred + "</div>";
+    document.title = "自动选课任务";
+  }
+
+  function render(st) {
+    state.status = st;
+    if (!st) {
+      $("#root").innerHTML = '<div class="card empty"><h2>无法获取任务状态</h2><p>请确认本地服务仍在运行。</p></div>';
+      return;
+    }
+    const groups = st.groups || [];
+    const logs = st.logs || [];
+    const isIdle = st.phase === "idle" && !st.running && !groups.length && !logs.length;
+    if (isIdle) {
+      renderEmpty(st);
+      return;
+    }
+    const phase = PHASES[st.phase] || st.phase || "未知";
+    const live = !!st.running;
+    let badgeCls = "";
+    if (live) badgeCls = st.phase === "waiting" || st.phase === "monitoring" || st.phase === "cooldown"
+      ? " is-warn is-live" : " is-live";
+    else if (st.phase === "done") badgeCls = "";
+    else if (st.phase === "error" || st.phase === "stopped") badgeCls = " is-bad";
+    else badgeCls = " is-idle";
+
+    let elapsedText = "";
+    if (st.started_at) {
+      const end = st.running ? (Date.now() / 1000) : (st.finished_at || Date.now() / 1000);
+      elapsedText = formatElapsed(end - st.started_at);
+    }
+    const meta = [];
+    if (st.mode) meta.push(['模式', st.mode === "monitor" ? "首抢" : "捡漏"]);
+    if (st.batch_id) meta.push(["批次", st.batch_id]);
+    if (st.total != null) meta.push(["进度", "成功 " + st.success_count + " / " + st.total + " 门"]);
+    if (elapsedText) meta.push(["耗时", elapsedText]);
+
+    const groupHtml = groups.map((g) => {
+      const status = g.status || "pending";
+      const cardCls = status === "success" || status === "removed" || status === "failed" ? " is-" + status : "";
+      let badgeText = "待抢";
+      if (status === "success") badgeText = "已抢到";
+      else if (status === "removed") badgeText = "已移除";
+      else if (status === "failed") badgeText = "通道失败";
+      const typeInfo = TYPE_LABELS[g.type] || ["其他", "gray"];
+      const winner = (g.classes || []).find((cl) => cl.id === g.winner);
+      const classesHtml = (g.classes || []).map((cl) => {
+        const name = classSection(cl) || cl.teacher || cl.id;
+        const metaParts = [];
+        if (classSection(cl) && cl.teacher) metaParts.push(cl.teacher);
+        const stText = sessionText(cl.sessions);
+        if (stText) metaParts.push(stText);
+        const msg = cl.message ? '<div class="cl-msg">' + esc(cl.message) + "</div>" : "";
+        return '<div class="cl is-' + esc(cl.status || "pending") + '">' +
+          '<div class="cl-main"><b>' + esc(name) + "</b>" +
+          '<span class="cl-meta">' + esc(metaParts.join(" · ")) + "</span></div>" + msg + "</div>";
+      }).join("");
+      const winLine = status === "success" && winner
+        ? '<div class="group-msg" style="color:#25604b">已选上：' + esc(classSection(winner) || winner.teacher || winner.id) + "</div>"
+        : (g.message ? '<div class="group-msg">' + esc(g.message) + "</div>" : "");
+      return '<div class="group-card' + cardCls + '">' +
+        '<div class="group-head"><div><div class="group-name">' + esc(g.name) + "</div>" +
+        '<div class="group-tags"><span class="tag ' + typeInfo[1] + '">' + esc(typeInfo[0]) + "</span>" +
+        '<span class="tag gray">' + (g.classes || []).length + " 个备选</span></div></div>" +
+        '<span class="state-badge ' + esc(status) + '">' + badgeText + "</span></div>" +
+        winLine + '<div class="cl-list">' + classesHtml + "</div></div>";
+    }).join("");
+
+    const logsHtml = logs.length
+      ? logs.map((line) => '<div><span class="t">' + esc(line.time) + "</span>" + esc(line.text) + "</div>").join("")
+      : '<div class="empty-log">暂无日志</div>';
+
+    const credNote = st.has_credentials === false
+      ? '<div class="warn-line">当前服务内存中没有登录凭据：如果任务失败，请回配置页重新登录后再开始。</div>'
+      : "";
+
+    const prevBox = $("#logs");
+    const prevLogTop = prevBox ? prevBox.scrollTop : null;
+    $("#root").innerHTML =
+      '<section class="card"><div class="hero"><div class="hero-main">' +
+        '<div class="phase-line"><span class="phase-badge' + badgeCls + '">' + esc(phase) + "</span>" +
+        (live ? '<span class="state-badge">运行中</span>' : "") + "</div>" +
+        (st.message ? '<div class="hero-msg">' + esc(st.message) + "</div>" : "") +
+        '<div class="meta-row">' + meta.map((pair) =>
+          '<span class="meta-chip">' + esc(pair[0]) + " <b>" + esc(pair[1]) + "</b></span>"
+        ).join("") + "</div>" + credNote + "</div>" +
+        '<div class="hero-actions">' +
+          '<button type="button" class="btn danger" data-action="stop"' + (live ? "" : " disabled") + ">" +
+            (live ? "停止抢课" : "任务已停止") + "</button>" +
+        "</div></div></section>" +
+      (groups.length
+        ? '<section class="card"><div class="section-title">目标课程<span>共 ' + groups.length + " 门课程</span></div>" +
+          '<div class="group-grid">' + groupHtml + "</div></section>"
+        : "") +
+      '<section class="card"><div class="logs-head"><h2>运行日志</h2><span>最新日志自动跟随</span></div>' +
+        '<div class="logs" id="logs">' + logsHtml + "</div></section>";
+
+    const box = $("#logs");
+    if (box) {
+      if (state.logFollow || prevLogTop === null) box.scrollTop = box.scrollHeight;
+      else box.scrollTop = prevLogTop;
+      box.addEventListener("scroll", () => {
+        state.logFollow = box.scrollHeight - box.scrollTop - box.clientHeight < 30;
+      });
+    }
+    document.title = (live ? phase + " · " : "") + "自动选课任务";
+  }
+
+  async function fetchStatus() {
+    try {
+      const resp = await fetch("/api/selection/status", { cache: "no-store" });
+      const data = await resp.json();
+      if (!resp.ok || data.ok === false) throw new Error(data.error || ("HTTP " + resp.status));
+      applyRemovedTargets(data);
+      render(data);
+    } catch (err) {
+      if (!state.status) render(null);
+    }
+  }
+
+  async function stopTask() {
+    if (state.stoppedBusy) return;
+    state.stoppedBusy = true;
+    const btn = document.querySelector('[data-action="stop"]');
+    if (btn) btn.disabled = true;
+    try {
+      await fetch("/api/selection/stop", { method: "POST" });
+      await fetchStatus();
+    } catch (e) { /* ignore */ }
+    state.stoppedBusy = false;
+  }
+
+  document.addEventListener("click", (event) => {
+    const el = event.target.closest('[data-action="stop"]');
+    if (el && !el.disabled) stopTask();
+  });
+
+  fetchStatus();
+  setInterval(fetchStatus, 1000);
+})();
+</script>
+</body>
+</html>

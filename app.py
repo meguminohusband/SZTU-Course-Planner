@@ -129,6 +129,11 @@ def main_app():
     return render_template("app.html")
 
 
+@app.get("/selection")
+def selection_page():
+    return render_template("selection.html")
+
+
 @app.get("/api/data")
 def api_data():
     payload = loader.get_payload()

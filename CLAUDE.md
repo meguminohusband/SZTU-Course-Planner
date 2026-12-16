@@ -11,7 +11,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 路径 | 作用 |
 | --- | --- |
 | `README.md` | 完整需求、数据字段、冲突算法、架构与开发计划 |
-| `app.py` | Flask 入口：配置页、`/app` 主界面、爬虫接口、自动选课接口 `/api/selection/*` |
+| `app.py` | Flask 入口：配置页、`/app` 主界面、`/selection` 自动选课任务页、爬虫接口、自动选课接口 `/api/selection/*` |
+| `templates/selection.html` | 独立自动选课任务页面：阶段、目标状态、日志与停止按钮，1s 轮询状态 |
 | `crawler.py` | 只读爬虫：SSO 登录、自动发现批次、抓取 5 类课程、去重归档 |
 | `selector.py` | 自动选课：五类提交通道、只读自检、批次监控、`SelectionRunner` 后台任务引擎 |
 | `core/loader.py` | 原始 JSON → 主界面课程结构（含 `raw_type`、`kcid`）；按 mtime 缓存；最新文件损坏时回退最近归档 |
