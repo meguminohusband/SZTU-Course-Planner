@@ -4,13 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目状态（重要）
 
-**爬虫、用户配置页与选课主界面已实现**。`README.md` 是功能与设计的唯一权威规格，动手实现前先读它。
+**爬虫、用户配置页、选课主界面与自动选课已实现**。`README.md` 是面向用户的使用教程；功能与设计规格见 `docs/design.md`，自动选课详细设计见 `docs/auto-select.md`，动手实现前先读它们。
 
 现有实际内容：
 
 | 路径 | 作用 |
 | --- | --- |
-| `README.md` | 完整需求、数据字段、冲突算法、架构与开发计划 |
+| `README.md` | 用户使用教程：一键启动、登录爬取、选课、自动抢课操作步骤 |
+| `docs/design.md` | 面向开发者的需求规格、界面与功能设计、系统架构、数据结构、开发计划与测试验收 |
 | `app.py` | Flask 入口：配置页、`/app` 主界面、`/selection` 自动选课任务页、爬虫接口、自动选课接口 `/api/selection/*` |
 | `templates/selection.html` | 独立自动选课任务页面：阶段、目标状态、日志与停止按钮，1s 轮询状态 |
 | `crawler.py` | 只读爬虫：SSO 登录、自动发现批次、抓取 5 类课程、去重归档 |

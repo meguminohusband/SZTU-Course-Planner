@@ -251,7 +251,45 @@ def api_selection_verify():
     return jsonify(report)
 
 
+def _find_free_port(start):
+    import socket
+
+    for port in range(start, start + 10):
+        with socket.socket() as sock:
+            try:
+                sock.bind(("127.0.0.1", port))
+                return port
+            except OSError:
+                continue
+    return start
+
+
+def _open_browser_when_ready(port):
+    import time
+    import urllib.request
+    import webbrowser
+
+    url = f"http://127.0.0.1:{port}"
+    ready = False
+    for _ in range(50):
+        try:
+            urllib.request.urlopen(url + "/api/status", timeout=0.5).close()
+            ready = True
+            break
+        except Exception:
+            time.sleep(0.2)
+    if ready:
+        try:
+            webbrowser.open(url)
+        except Exception:
+            pass
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "5000"))
+    if os.environ.get("AUTO_PORT") == "1":
+        port = _find_free_port(port)
     print(f"选课助手已启动：http://127.0.0.1:{port}")
+    if os.environ.get("OPEN_BROWSER") == "1":
+        threading.Thread(target=_open_browser_when_ready, args=(port,), daemon=True).start()
     app.run(host="127.0.0.1", port=port, debug=False, threaded=True)
