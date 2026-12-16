@@ -66,7 +66,8 @@
   .va .class-row { background: #f8f4eb; border: 1px solid #eee7d9; border-radius: 10px; padding: 8px; display: flex; gap: 8px; align-items: flex-start; }
   .va .class-row.is-selected { background: #edf6f1; border-color: #a9cdbd; }
   .va .class-main { flex: 1; min-width: 0; }
-  .va .class-teacher { font-size: 10.5px; font-weight: 650; display: flex; align-items: center; gap: 5px; }
+  .va .class-teacher { font-size: 10.5px; font-weight: 650; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .va .class-teacher .teacher-sub { font-weight: 500; font-size: 9.5px; color: #7a7264; }
   .va .class-line { font-size: 9px; color: #6f685b; margin-top: 2px; line-height: 1.45; }
   .va .class-line.muted { color: #9a9181; }
   .va .mini-tag { font-size: 7.5px; padding: 1px 5px; border-radius: 999px; font-weight: 500; }
@@ -132,6 +133,10 @@
   .va .t-block .b-warn { position: absolute; right: 4px; top: 4px; font-size: 7px; background: #fff; color: #b53a30; border-radius: 999px; padding: 1px 4px; font-weight: 700; }
   .va .t-block.split-left { width: calc(50% - 2px); justify-self: start; }
   .va .t-block.split-right { width: calc(50% - 2px); justify-self: end; }
+  .va .t-block.is-single { padding: 3px 5px; }
+  .va .t-block.is-single .b-name { font-size: 8px; line-height: 1.15; }
+  .va .t-block.is-single .b-meta { font-size: 7px; line-height: 1.2; margin-top: 1px; }
+  .va .t-block.is-single .b-weeks { font-size: 6.5px; line-height: 1.2; margin-top: 1px; }
   .va .t-block.split-left .b-name, .va .t-block.split-right .b-name { font-size: 8.5px; }
   .va .t-block.split-left .b-meta, .va .t-block.split-right .b-meta,
   .va .t-block.split-left .b-weeks, .va .t-block.split-right .b-weeks { display: none; }
@@ -186,7 +191,8 @@
     avoidConflict: false,
     expanded: new Set(),
     selected: loadSelected(),
-    focusSearch: false
+    focusSearch: false,
+    composing: false
   };
 
   function loadSelected() {
@@ -283,7 +289,11 @@
   }
 
   function visibleClasses(course) {
+    const q = state.query.trim().toLowerCase();
+    const courseHit = q && [course.name, course.code, course.nature, course.category]
+      .join(" ").toLowerCase().includes(q);
     return course.classes.filter((clazz) => {
+      if (q && !courseHit && !((clazz.section || "") + " " + clazz.teacher).toLowerCase().includes(q)) return false;
       if (state.selected.has(clazz.id)) return true;
       if (state.freeOnly && clazz.capacity > 0 && clazz.enrolled >= clazz.capacity) return false;
       if (state.avoidConflict && previewConflict(clazz)) return false;
@@ -297,7 +307,7 @@
       if (course.type !== state.type) return false;
       if (q) {
         const hay = [course.name, course.code, course.nature, course.category]
-          .concat(course.classes.map((clazz) => clazz.teacher)).join(" ").toLowerCase();
+          .concat(course.classes.map((clazz) => (clazz.section || "") + " " + clazz.teacher)).join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return visibleClasses(course).length > 0;
@@ -315,7 +325,7 @@
       state.expanded.add(clazz.course.code);
     }
     saveSelected();
-    render();
+    render(true);
   }
 
   function capacityPct(clazz) {
@@ -339,6 +349,16 @@
     const hit = previewConflict(clazz);
     if (!hit) return "";
     return "⚠ 与 " + hit.other.course.name + " 冲突";
+  }
+
+  function classSection(clazz) {
+    const section = clazz.section || "";
+    if (!section || section.includes(",")) return "";
+    return section;
+  }
+
+  function classLabel(clazz) {
+    return classSection(clazz) || clazz.teacher;
   }
 
   function buildBlocks() {
@@ -385,11 +405,13 @@
       const s = block.session;
       const style = "grid-row:" + (s.start + 1) + ";grid-column:" + (s.day + 1) + ";grid-row-end:span " + (s.end - s.start + 1);
       const classes = ["t-block", block.course.type];
+      if (s.end === s.start) classes.push("is-single");
       if (block.conflict) classes.push("is-conflict");
       if (block.split) classes.push(block.split);
-      const title = block.course.name + " · " + block.clazz.teacher + " · " + block.clazz.room + " · " + block.clazz.weeksText;
+      const sec = classSection(block.clazz);
+      const title = block.course.name + (sec ? "（" + sec + "）" : "") + " · " + block.clazz.teacher + " · " + block.clazz.room + " · " + block.clazz.weeksText;
       html += '<div class="' + classes.join(" ") + '" style="' + style + '" title="' + esc(title) + '">';
-      html += '<div class="b-name">' + esc(block.course.name) + "</div>";
+      html += '<div class="b-name">' + esc(block.course.name) + (sec ? " · " + esc(sec) : "") + "</div>";
       html += '<div class="b-meta">' + esc(block.clazz.teacher) + " · " + esc(block.clazz.room.split(" / ")[0]) + "</div>";
       html += '<div class="b-weeks">' + esc(block.clazz.weeksText) + "</div>";
       if (block.conflict && !block.split) html += '<span class="b-warn">冲突</span>';
@@ -404,7 +426,7 @@
       return '<div class="conflict-banner is-ok"><span>✓</span><div><strong>当前没有时间冲突</strong><div>继续添加课程试试。</div></div></div>';
     }
     return '<div class="conflict-banner"><span>⚠</span><div><strong>' + pairs.length + ' 处时间冲突</strong><div class="pairs">' +
-      pairs.map((p) => '<div class="pair">' + esc(p.a.course.name) + "（" + esc(p.a.teacher) + "） × " + esc(p.b.course.name) + "（" + esc(p.b.teacher) + "） · " + dayName(p.info.day) + " " + p.info.start + "–" + p.info.end + " 节 · " + formatWeeks(p.info.weeks) + "</div>").join("") +
+      pairs.map((p) => '<div class="pair">' + esc(p.a.course.name) + "（" + esc(classLabel(p.a)) + "） × " + esc(p.b.course.name) + "（" + esc(classLabel(p.b)) + "） · " + dayName(p.info.day) + " " + p.info.start + "–" + p.info.end + " 节 · " + formatWeeks(p.info.weeks) + "</div>").join("") +
       '</div><div style="margin-top:3px;opacity:.8">冲突课程仍然保留在课表上，请自行决定是否调整。</div></div></div>';
   }
 
@@ -414,7 +436,7 @@
     return '<div class="no-time-card"><h3>' + title + '</h3>' +
       (list.length
         ? '<div class="no-time-list">' + list.map((clazz) =>
-            '<span class="no-time-chip">' + esc(clazz.course.name) + " · " + esc(clazz.teacher) +
+            '<span class="no-time-chip">' + esc(clazz.course.name) + " · " + esc(classLabel(clazz)) +
             '<button type="button" data-action="toggle-class" data-class-id="' + clazz.id + '" aria-label="移出">×</button></span>'
           ).join("") + "</div>"
         : '<div class="no-time-empty">实习、实验、网课等没有固定上课时间的课程，选中后会显示在这里。</div>') +
@@ -425,9 +447,13 @@
     const selected = state.selected.has(clazz.id);
     const full = clazz.capacity > 0 && clazz.enrolled >= clazz.capacity;
     const conflict = classConflictLabel(clazz);
+    const section = classSection(clazz);
+    const teacherHtml = section
+      ? esc(section) + '<span class="teacher-sub">' + esc(clazz.teacher) + "</span>"
+      : esc(clazz.teacher);
     return '<div class="class-row' + (selected ? " is-selected" : "") + '">' +
       '<div class="class-main">' +
-        '<div class="class-teacher">' + esc(clazz.teacher) + (full ? '<span class="mini-tag danger">已满</span>' : "") + "</div>" +
+        '<div class="class-teacher">' + teacherHtml + (full ? '<span class="mini-tag danger">已满</span>' : "") + "</div>" +
         '<div class="class-line">' + esc(clazz.time) + " · " + esc(clazz.room) + "</div>" +
         '<div class="class-line muted">' + esc(clazz.weeksText) + " · " + clazz.enrolled + "/" + clazz.capacity + " 人</div>" +
         (conflict ? '<div class="conflict-note">' + conflict + "</div>" : "") +
@@ -443,7 +469,7 @@
     const classes = visibleClasses(course);
     return '<article class="course-card' + (selectedCl ? " is-picked" : "") + '">' +
       '<div class="course-head"><div><h3>' + esc(course.name) + '</h3><span class="course-code">' + esc(course.code) + "</span></div><span class=\"credit\">" + course.credits + " 学分</span></div>" +
-      '<div class="course-meta">' + esc(TYPE_MAP[course.type] ? TYPE_MAP[course.type].label : "其他") + " · " + esc(course.nature) + " · " + esc(course.category) + " · " + course.classes.length + " 个教学班</div>" +
+      '<div class="course-meta">' + esc(TYPE_MAP[course.type] ? TYPE_MAP[course.type].label : "其他") + " · " + esc(course.nature) + " · " + esc(course.category) + " · " + classes.length + " 个教学班</div>" +
       '<div class="course-actions"><span class="picked-dot">' + (selectedCl ? "已加入" : "") + '</span><button type="button" class="link-btn" data-action="toggle-course" data-course="' + course.code + '">' + (open ? "收起" : "查看教学班") + "</button></div>" +
       (open ? '<div class="class-list">' + (classes.length ? classes.map((clazz) => classRowA(clazz, course)).join("") : '<div class="empty-note">当前筛选下没有可选教学班</div>') + "</div>" : "") +
     "</article>";
@@ -490,14 +516,24 @@
       (linkText ? '<a href="/">' + esc(linkText) + "</a>" : "") + "</div></div>";
   }
 
-  function render() {
+  function render(keepScroll) {
     const app = $("#app");
     if (!app) return;
     if (!DATA || !DATA.courses || !DATA.courses.length) {
       renderState("本地暂无课程数据", "请先在配置页输入学号和密码完成一次爬取。", "返回配置页");
       return;
     }
+    const prevList = app.querySelector(".course-list");
+    const prevMain = app.querySelector(".main");
+    const listTop = keepScroll && prevList ? prevList.scrollTop : 0;
+    const mainTop = keepScroll && prevMain ? prevMain.scrollTop : 0;
     app.innerHTML = renderA();
+    if (keepScroll) {
+      const list = app.querySelector(".course-list");
+      const main = app.querySelector(".main");
+      if (list) list.scrollTop = listTop;
+      if (main) main.scrollTop = mainTop;
+    }
     if (state.focusSearch) {
       const input = $("[data-search]");
       if (input) {
@@ -523,7 +559,7 @@
         const code = actionEl.dataset.course;
         if (state.expanded.has(code)) state.expanded.delete(code);
         else state.expanded.add(code);
-        render();
+        render(true);
         return;
       }
       if (action === "toggle-class") {
@@ -532,18 +568,35 @@
       }
       if (action === "free-only") {
         state.freeOnly = !state.freeOnly;
-        render();
+        render(true);
         return;
       }
       if (action === "avoid-conflict") {
         state.avoidConflict = !state.avoidConflict;
-        render();
+        render(true);
       }
     });
 
     document.addEventListener("input", (event) => {
       const input = event.target.closest("[data-search]");
       if (!input) return;
+      if (event.isComposing || state.composing) {
+        state.query = input.value;
+        return;
+      }
+      state.query = input.value;
+      state.focusSearch = true;
+      render();
+    });
+
+    document.addEventListener("compositionstart", (event) => {
+      if (event.target.closest("[data-search]")) state.composing = true;
+    });
+
+    document.addEventListener("compositionend", (event) => {
+      const input = event.target.closest("[data-search]");
+      if (!input) return;
+      state.composing = false;
       state.query = input.value;
       state.focusSearch = true;
       render();

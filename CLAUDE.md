@@ -88,7 +88,7 @@ python -m pytest tests/test_schedule.py::test_x -q
 
 - **A 版「经典双栏」是唯一正式方案**；B/C 仅作设计参考，不进入实现。
 - 正式页面 `templates/app.html` 从 `/api/data` 取真实数据，已选方案存 `localStorage`（键 `csclass.selected.v1`），课表/冲突全部前端计算。原型 `ui-mockup.html` 仍是硬编码演示数据，只用于设计参考，不要把它当数据源。
-- `/api/data` 合约：`courses[]`（`code/name/credits/nature/category/type/classes[]`）、`types[]`（`key/label/full/count`）、`max_period`、`total_courses`、`total_classes`、`semester`、`source`（`latest`/`archive`）、`updated_at`。每个教学班含 `id/teacher/time/room/capacity/enrolled/weeksText/sessions[]`；`sessions` 为 `{day,start,end,weeks[]}`。
+- `/api/data` 合约：`courses[]`（`code/name/credits/nature/category/type/classes[]`）、`types[]`（`key/label/full/count`）、`max_period`、`total_courses`、`total_classes`、`semester`、`source`（`latest`/`archive`）、`updated_at`。每个教学班含 `id/section/teacher/time/room/capacity/enrolled/weeksText/sessions[]`（`section` 来自 `ktmc`/`fzmc`，体育俱乐部各班以它区分篮球、排球等内容）；`sessions` 为 `{day,start,end,weeks[]}`。
 - 视觉规范：暖白纸张底色；计划内深绿、跨专业琥珀、公选紫、实验蓝、冲突红；卡片 10–18px 圆角；数字使用等宽数字。
 
 ## 协作约定

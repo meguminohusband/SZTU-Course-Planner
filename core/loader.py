@@ -128,7 +128,8 @@ def format_weeks(weeks):
 
 
 def _clean_text(value):
-    return str(value or "").replace("<br>", " / ").replace("<br/>", " / ").strip(" /")
+    text = str(value or "").replace("<br>", " / ").replace("<br/>", " / ").replace("&nbsp;", " ")
+    return text.strip(" /").strip()
 
 
 def _build_class(record, seen_ids):
@@ -182,6 +183,7 @@ def _build_class(record, seen_ids):
 
     return {
         "id": class_id,
+        "section": str(record.get("ktmc") or record.get("fzmc") or "").strip(),
         "teacher": str(record.get("skls") or "").strip() or "未注明教师",
         "time": time_text,
         "room": room_text,
