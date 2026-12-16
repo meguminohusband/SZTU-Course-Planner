@@ -316,6 +316,37 @@ def window_wait_seconds(start_text, end_text, now=None):
     return max(1, int(delta * 60))
 
 
+WAKE_LEAD_SECONDS = 60
+
+
+def wake_wait_seconds(start_text, end_text, now=None, lead_seconds=WAKE_LEAD_SECONDS):
+    """不在时间窗口内时，返回距离窗口开始前 lead_seconds 秒的休眠秒数。"""
+    wait = window_wait_seconds(start_text, end_text, now)
+    if wait <= 0:
+        return 0
+    return max(0, wait - lead_seconds)
+
+
+def wake_clock_text(start_text, lead_seconds=WAKE_LEAD_SECONDS):
+    """窗口开始前 lead_seconds 秒对应的唤醒时刻（HH:MM）。"""
+    start = parse_hhmm(start_text)
+    if start is None:
+        return ""
+    total = (start * 60 - lead_seconds) % 86400
+    return f"{total // 3600:02d}:{(total % 3600) // 60:02d}"
+
+
+def format_duration(seconds):
+    total = max(0, int(seconds))
+    hours, rem = divmod(total, 3600)
+    minutes, secs = divmod(rem, 60)
+    if hours:
+        return f"{hours} 小时 {minutes} 分"
+    if minutes:
+        return f"{minutes} 分 {secs} 秒"
+    return f"{secs} 秒"
+
+
 def build_groups(payload, raw_groups):
     """根据 /api/data 聚合结果校验课程组。返回 (groups, error)。"""
     if not isinstance(raw_groups, list) or not raw_groups:
@@ -487,6 +518,8 @@ def idle_snapshot():
 class SelectionRunner:
     """后台抢课任务。外部只需 start()/stop()/snapshot()/running。"""
 
+    BATCH_POLL_INTERVAL = 5.0
+
     def __init__(self, username, password, groups, settings):
         self._username = username
         self._password = password
@@ -569,9 +602,39 @@ class SelectionRunner:
         with self._lock:
             return self._state["success_count"]
 
+    def _window_wait_message(self, wake_wait):
+        start = self._settings["schedule_start"]
+        end = self._settings["schedule_end"]
+        wake_time = wake_clock_text(start)
+        return (
+            f"不在选课时间窗口（{start}–{end}），休眠中，"
+            f"将在 {wake_time} 自动唤醒（约 {format_duration(wake_wait)}）"
+        )
+
+    def _sleep_until_wake(self):
+        """窗口外休眠到开始前 1 分钟；返回是否进行了休眠。"""
+        lead_wait = wake_wait_seconds(
+            self._settings["schedule_start"], self._settings["schedule_end"]
+        )
+        if lead_wait <= 0:
+            return False
+        message = self._window_wait_message(lead_wait)
+        self._set(phase="waiting", message=message)
+        self._log(f"🌙 {message}")
+        if self._stop_event.wait(lead_wait):
+            raise _Stopped()
+        wake_time = wake_clock_text(self._settings["schedule_start"])
+        self._log(f"⏰ 已提前唤醒（{wake_time}），开始准备选课…")
+        return True
+
     def _run(self):
         started = time()
         try:
+            # 不在选课时段内：先休眠到开始前 1 分钟再登录
+            self._sleep_until_wake()
+            if self._stop_event.is_set():
+                raise _Stopped()
+
             auth = Auth()
             auth.login(self._username, self._password)
             if self._stop_event.is_set():
@@ -593,14 +656,22 @@ class SelectionRunner:
                 self._log(f"发现新选课批次：{batch_id}")
             else:
                 if not batch_id:
-                    try:
-                        resp = auth.get(BATCH_LIST_URL)
-                        ids = extract_batch_ids(resp.text)
-                        batch_id = ids[0] if ids else ""
-                    except requests.RequestException as exc:
-                        raise CrawlError(f"获取选课批次失败：{exc}") from exc
+                    self._log("未指定批次 ID，正在等待选课批次开放…")
+                    while not self._stop_event.is_set():
+                        try:
+                            resp = auth.get(BATCH_LIST_URL)
+                            ids = extract_batch_ids(resp.text)
+                            batch_id = ids[0] if ids else ""
+                        except requests.RequestException as exc:
+                            self._log(f"获取选课批次失败，稍后重试：{type(exc).__name__}")
+                            batch_id = ""
+                        if batch_id:
+                            break
+                        self._set(phase="waiting", message="尚未获取到选课批次，等待批次开放…")
+                        if self._stop_event.wait(self.BATCH_POLL_INTERVAL):
+                            break
                     if not batch_id:
-                        raise CrawlError("未找到选课批次，请确认当前处于选课时段或手动填写批次 ID")
+                        raise _Stopped()
                 self._set(batch_id=batch_id)
                 self._log(f"使用选课批次：{batch_id}")
 
@@ -626,12 +697,29 @@ class SelectionRunner:
                     self._settings["schedule_start"], self._settings["schedule_end"]
                 )
                 if wait > 0:
-                    self._set(
-                        phase="waiting",
-                        message=f"不在选课时间窗口，等待 {wait // 60} 分 {wait % 60} 秒",
+                    lead_wait = wake_wait_seconds(
+                        self._settings["schedule_start"], self._settings["schedule_end"]
                     )
-                    if self._stop_event.wait(wait):
-                        break
+                    if lead_wait > 0:
+                        message = self._window_wait_message(lead_wait)
+                        self._set(phase="waiting", message=message)
+                        self._log(f"🌙 {message}")
+                        if self._stop_event.wait(lead_wait):
+                            break
+                        wake_time = wake_clock_text(self._settings["schedule_start"])
+                        self._log(f"⏰ 已提前唤醒（{wake_time}），重新登录并准备下一时段选课…")
+                        self._set(phase="login", message="已提前唤醒，正在重新登录…")
+                        auth = self._relogin(batch_id)
+                        wait = window_wait_seconds(
+                            self._settings["schedule_start"], self._settings["schedule_end"]
+                        )
+                    if wait > 0:
+                        self._set(
+                            phase="waiting",
+                            message=f"即将进入选课时间窗口，等待 {format_duration(wait)}",
+                        )
+                        if self._stop_event.wait(wait):
+                            break
                     continue
 
                 round_num += 1
