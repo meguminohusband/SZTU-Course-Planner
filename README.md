@@ -134,4 +134,4 @@ python crawler.py
 
 ## 致谢
 
-感谢原作者和参考项目 `SZTU-Course-Selector` 提供的思路，本项目的登录流程、课程抓取和选课提交通道均参考自这些实现。
+感谢原作者和参考项目 [SZTU-Course-Selector](https://github.com/SummerOneTwo/SZTU-Course-Selector) 提供的思路，本项目的登录流程、课程抓取和选课提交通道均参考自这些实现。
