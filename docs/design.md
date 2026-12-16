@@ -34,7 +34,7 @@
 
 界面采用 A 版「经典双栏」。原型文件中另有两种探索方案 B「课表驾驶舱」和 C「卡片看板」，仅作设计参考，不进入正式实现。
 
-![A 版「经典双栏」界面原型](docs/ui-a.png)
+![A 版「经典双栏」界面原型](docs/ui-preview.png)
 
 图：A 版界面原型。使用真实选课数据样本，原型内的选择、筛选和冲突提示可在浏览器中演示；正式实现 `templates/app.html` 已接入后端数据。
 
@@ -407,7 +407,7 @@ SZTU-Course-Planner/
 ├── docs/
 │   ├── design.md           # 本文档：面向开发者的设计与规格
 │   ├── auto-select.md      # 自动选课系统详细设计
-│   └── ui-a.png            # A 版界面截图
+│   └── ui-preview.png        # A 版界面截图
 ├── ui-mockup.html          # 单文件界面原型
 ├── README.md               # 用户使用教程与项目简介
 └── CLAUDE.md               # 代码库协作约定

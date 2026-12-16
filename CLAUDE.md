@@ -23,7 +23,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `requirements.txt` | flask、requests、pycryptodome |
 | `data/选课数据_最新.json` | 深技大 `2026-2027-1` 选课数据快照，2456 条教学班记录 |
 | `ui-mockup.html` | 单文件界面原型，内含 A/B/C 三种方案与演示数据 |
-| `docs/ui-a.png` | A 版界面截图 |
+| `docs/ui-preview.png` | A 版界面截图 |
 | `data/REQUIREMENTS/` | 课程要求 PDF：大作业说明、课程设计说明书、报告模板与样例 |
 
 README 中的 `tests/` 仍是**规划**，对应文件尚不存在。
