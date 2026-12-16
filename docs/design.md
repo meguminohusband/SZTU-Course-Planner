@@ -537,3 +537,22 @@ python crawler.py
 - `crawler.py`：5 类课程的抓取接口、请求参数、去重和数据归档方式。
 
 本项目参考其只读数据获取部分实现爬虫，并基于其提交接口与抢课流程实现 `selector.py` 自动选课（凭据只存内存、不落盘），详见 `docs/auto-select.md`。
+
+## 附录 C 实现概述与开发文档
+
+本项目采用三层结构，无前端框架：
+
+```text
+原生 HTML/CSS/JS 前端  →  Flask 本地服务（127.0.0.1）  →  JSON 数据文件
+```
+
+- **前端**：`templates/config.html` 登录与数据配置页；`templates/app.html` 选课主界面（课程浏览、课表、冲突、多选/淡化、自动选课配置弹窗）；`templates/selection.html` 独立抢课任务页 `/selection`。
+- **后端**：`app.py` 提供页面与接口；`crawler.py` 通过统一身份认证只读抓取 5 类课程数据；`core/loader.py` 将原始 JSON 聚合为课程结构并按文件修改时间缓存、损坏时回退归档；`selector.py` 实现选课通道、只读自检与后台抢课任务引擎。
+- **数据与状态**：课程快照保存在 `data/选课数据_最新.json`（归档在 `data/archive/`）；已选方案、淡化状态与自动选课目标保存在浏览器 `localStorage`；学号密码只保存在服务进程内存，不写入磁盘。
+- **启动脚本**：`run.command` / `run.bat` 首次运行自动创建 `.venv`、安装依赖、选择可用端口并启动服务，就绪后自动打开浏览器；也可手动 `python app.py`。
+
+开发与协作文档：
+
+- [design.md](design.md)：需求与功能设计、界面规范、系统架构、数据字段说明、开发计划、测试验收、已知限制与术语表。
+- [auto-select.md](auto-select.md)：自动选课系统详细设计（通道映射、任务引擎、跨专业/实验验证策略、安全边界与实现路径）。
+- [CLAUDE.md](../CLAUDE.md)：代码库协作约定与开发注意点。
