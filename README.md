@@ -21,13 +21,37 @@
 
 ### 手动启动
 
-无法使用启动脚本时，在项目根目录执行：
-
 ```bash
+# 1. 创建并激活虚拟环境
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+# 2. 安装依赖
+pip install -r requirements.txt
+
+# 3. 启动
 python app.py
 ```
 
-首次运行需先安装依赖：`pip install -r requirements.txt`。启动后用浏览器打开终端显示的地址（默认 `http://127.0.0.1:5000`），输入学号和密码点击「登录并爬取」，再点击「进入选课界面」即可。
+浏览器访问配置页：
+
+```text
+http://127.0.0.1:5000
+```
+
+输入学号和密码后点击「登录并爬取」；之后点击「刷新数据」即可重新登录并抓取最新课程。抓取成功或本地已有备份时，点击「进入选课界面」打开：
+
+```text
+http://127.0.0.1:5000/app
+```
+
+主界面使用最近一次成功抓取的数据；如果该文件缺失或损坏，会自动回退到 `data/archive/` 中最近一份可用备份。
+
+也可以脱离网页直接运行爬虫：
+
+```bash
+python crawler.py
+```
 
 ## 使用教程（从启动到自动抢课）
 
@@ -107,3 +131,7 @@ python app.py
 ## 许可证
 
 本项目基于 [MIT License](LICENSE) 开源。
+
+## 致谢
+
+感谢原作者和参考项目 `SZTU-Course-Selector` 提供的思路，本项目的登录流程、课程抓取和选课提交通道均参考自这些实现。
