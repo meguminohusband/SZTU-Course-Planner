@@ -91,7 +91,7 @@ python -m pytest tests/test_schedule.py::test_x -q
 ## 前端约定
 
 - **A 版「经典双栏」是唯一正式方案**；B/C 仅作设计参考，不进入实现。
-- 正式页面 `templates/app.html` 从 `/api/data` 取真实数据，已选方案存 `localStorage`（键 `csclass.selected.v1`），课表/冲突全部前端计算。原型 `ui-mockup.html` 仍是硬编码演示数据，只用于设计参考，不要把它当数据源。
+- 正式页面 `templates/app.html` 从 `/api/data` 取真实数据，已选方案存 `localStorage`（键 `courseplanner.selected.v1`），课表/冲突全部前端计算。原型 `ui-mockup.html` 仍是硬编码演示数据，只用于设计参考，不要把它当数据源。
 - `/api/data` 合约：`courses[]`（`code/name/credits/nature/category/type/raw_type/classes[]`）、`types[]`（`key/label/full/count`）、`max_period`、`total_courses`、`total_classes`、`semester`、`source`（`latest`/`archive`）、`updated_at`。每个教学班含 `id/kcid/section/teacher/time/room/capacity/enrolled/weeksText/sessions[]`（`section` 来自 `ktmc`/`fzmc`，体育俱乐部各班以它区分篮球、排球等内容；`kcid` 来自 `jx02id`，供自动选课使用）；`sessions` 为 `{day,start,end,weeks[]}`。
 - 自动选课 API：`POST /api/selection/start`、`POST /api/selection/stop`、`GET /api/selection/status`、`POST /api/selection/verify`；凭据复用进程内存 `CREDENTIALS`，不落盘；自动选课与爬取任务互斥。抢到某个教学班后，其他待抢课程中与之时间冲突的教学班自动移出抢课列表（状态 `removed`），互不冲突的课程组才并发提交。时间窗口外任务自动休眠，并在窗口开始前 1 分钟自动唤醒准备（`selector.WAKE_LEAD_SECONDS`）。
 - 视觉规范：暖白纸张底色；计划内深绿、跨专业琥珀、公选紫、实验蓝、冲突红；卡片 10–18px 圆角；数字使用等宽数字。

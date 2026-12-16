@@ -250,6 +250,24 @@
 (function () {
   "use strict";
 
+  // 项目改名：把旧前缀 csclass.* 的本地存储迁移到新前缀 courseplanner.*
+  (function migrateLegacyStorage() {
+    const map = {
+      "csclass.selected.v1": "courseplanner.selected.v1",
+      "csclass.dimmed.v1": "courseplanner.dimmed.v1",
+      "csclass.autoTargets.v1": "courseplanner.autoTargets.v1",
+      "csclass.autoSettings.v1": "courseplanner.autoSettings.v1"
+    };
+    try {
+      Object.keys(map).forEach((oldKey) => {
+        const value = localStorage.getItem(oldKey);
+        if (value === null) return;
+        if (localStorage.getItem(map[oldKey]) === null) localStorage.setItem(map[oldKey], value);
+        localStorage.removeItem(oldKey);
+      });
+    } catch (e) { /* ignore */ }
+  })();
+
   const $ = (sel, root) => (root || document).querySelector(sel);
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -274,10 +292,10 @@
     ["18:00", "18:40"]
   ];
   const DAYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
-  const STORAGE_KEY = "csclass.selected.v1";
-  const DIMMED_KEY = "csclass.dimmed.v1";
-  const AUTO_TARGETS_KEY = "csclass.autoTargets.v1";
-  const AUTO_SETTINGS_KEY = "csclass.autoSettings.v1";
+  const STORAGE_KEY = "courseplanner.selected.v1";
+  const DIMMED_KEY = "courseplanner.dimmed.v1";
+  const AUTO_TARGETS_KEY = "courseplanner.autoTargets.v1";
+  const AUTO_SETTINGS_KEY = "courseplanner.autoSettings.v1";
   const AUTO_DEFAULT_SETTINGS = {
     mode: "scavenge",
     batch_id: "",

@@ -165,7 +165,7 @@
 
 ### 4.6 已选方案与持久化
 
-本期维护一套已选方案，保存在浏览器 `localStorage`。支持添加和移除教学班，同一课程可多选教学班，刷新或重新打开页面后恢复。淡化状态单独保存在 `localStorage`（`csclass.dimmed.v1`）。多选的已选教学班会一并带入自动选课目标列表。
+本期维护一套已选方案，保存在浏览器 `localStorage`。支持添加和移除教学班，同一课程可多选教学班，刷新或重新打开页面后恢复。淡化状态单独保存在 `localStorage`（`courseplanner.dimmed.v1`）。多选的已选教学班会一并带入自动选课目标列表。
 
 ### 4.7 学生身份
 
@@ -311,10 +311,10 @@ session = (weekday, periods[], weeks[])
 
 | 键 | 内容 |
 | --- | --- |
-| `csclass.selected.v1` | 已选教学班 `jx0404id` 数组（同一课程可包含多个教学班） |
-| `csclass.dimmed.v1` | 被「淡化」的已选教学班 `jx0404id` 数组（仅影响显示，不影响冲突判定） |
-| `csclass.autoTargets.v1` | 自动选课目标组：`[{ "kch": "FD00011", "classes": ["jx0404id", ...] }]`，组内顺序即备选顺序 |
-| `csclass.autoSettings.v1` | 自动选课设置：模式、批次 ID、并发、冷却、时间窗口、跨专业/实验端点覆盖 |
+| `courseplanner.selected.v1` | 已选教学班 `jx0404id` 数组（同一课程可包含多个教学班） |
+| `courseplanner.dimmed.v1` | 被「淡化」的已选教学班 `jx0404id` 数组（仅影响显示，不影响冲突判定） |
+| `courseplanner.autoTargets.v1` | 自动选课目标组：`[{ "kch": "FD00011", "classes": ["jx0404id", ...] }]`，组内顺序即备选顺序 |
+| `courseplanner.autoSettings.v1` | 自动选课设置：模式、批次 ID、并发、冷却、时间窗口、跨专业/实验端点覆盖 |
 
 服务端学号密码只保存在 `app.py` 进程内存 `CREDENTIALS` 中，不落盘；自动选课任务状态由 `selector.SelectionRunner` 在内存中维护。
 
@@ -387,7 +387,7 @@ session = (weekday, periods[], weeks[])
 ## 8. 目录结构
 
 ```text
-CSCLASS-FINAL-WORK/
+SZTU-Course-Planner/
 ├── app.py                  # Flask 入口：配置页、主界面、任务页、爬虫与自动选课接口
 ├── crawler.py              # 只读选课数据爬虫：SSO 登录、批次发现、5 类课程抓取、归档
 ├── selector.py             # 自动选课：五类通道、只读自检、批次监控、SelectionRunner 任务引擎

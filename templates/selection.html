@@ -132,11 +132,28 @@
 (function () {
   "use strict";
 
+  (function migrateLegacyStorage() {
+    const map = {
+      "csclass.selected.v1": "courseplanner.selected.v1",
+      "csclass.dimmed.v1": "courseplanner.dimmed.v1",
+      "csclass.autoTargets.v1": "courseplanner.autoTargets.v1",
+      "csclass.autoSettings.v1": "courseplanner.autoSettings.v1"
+    };
+    try {
+      Object.keys(map).forEach((oldKey) => {
+        const value = localStorage.getItem(oldKey);
+        if (value === null) return;
+        if (localStorage.getItem(map[oldKey]) === null) localStorage.setItem(map[oldKey], value);
+        localStorage.removeItem(oldKey);
+      });
+    } catch (e) { /* ignore */ }
+  })();
+
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[ch]));
-  const AUTO_TARGETS_KEY = "csclass.autoTargets.v1";
+  const AUTO_TARGETS_KEY = "courseplanner.autoTargets.v1";
   const PHASES = {
     idle: "尚未开始", login: "登录中", batch: "获取批次", monitoring: "监控批次",
     entering: "进入选课页", running: "抢课中", cooldown: "冷却中",
