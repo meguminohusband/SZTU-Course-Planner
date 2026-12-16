@@ -183,6 +183,7 @@ def _build_class(record, seen_ids):
 
     return {
         "id": class_id,
+        "kcid": str(record.get("jx02id") or "").strip(),
         "section": str(record.get("ktmc") or record.get("fzmc") or "").strip(),
         "teacher": str(record.get("skls") or "").strip() or "未注明教师",
         "time": time_text,
@@ -215,6 +216,7 @@ def build_payload(records, source, mtime):
                 "nature": str(record.get("kcsxmc") or "").strip() or "未注明",
                 "category": str(record.get("kcxzmc") or "").strip() or "未注明",
                 "type": group,
+                "raw_type": raw_type,
                 "classes": [],
             }
             courses_by_code[code] = course

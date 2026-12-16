@@ -11,9 +11,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 路径 | 作用 |
 | --- | --- |
 | `README.md` | 完整需求、数据字段、冲突算法、架构与开发计划 |
-| `app.py` | Flask 入口：配置页、`/app` 主界面、`/api/crawl`、`/api/refresh`、`/api/status`、`/api/data` |
+| `app.py` | Flask 入口：配置页、`/app` 主界面、爬虫接口、自动选课接口 `/api/selection/*` |
 | `crawler.py` | 只读爬虫：SSO 登录、自动发现批次、抓取 5 类课程、去重归档 |
-| `core/loader.py` | 原始 JSON → 主界面课程结构；按 mtime 缓存；最新文件损坏时回退最近归档 |
+| `selector.py` | 自动选课：五类提交通道、只读自检、批次监控、`SelectionRunner` 后台任务引擎 |
+| `core/loader.py` | 原始 JSON → 主界面课程结构（含 `raw_type`、`kcid`）；按 mtime 缓存；最新文件损坏时回退最近归档 |
+| `docs/auto-select.md` | 自动选课系统设计方案（接口映射、任务引擎、验证策略、实现路径） |
 | `templates/config.html` | 学号密码配置页 + 状态/日志 + 刷新/进入按钮 |
 | `templates/app.html` | A 版选课主界面：课程浏览、筛选、课表、冲突、`localStorage` |
 | `requirements.txt` | flask、requests、pycryptodome |
@@ -75,12 +77,12 @@ python -m pytest tests/test_schedule.py::test_x -q
 - **三级层级**：选课类型（`_course_type`）→ 课程（按 `kch` 聚合）→ 教学班（主键 `jx0404id`，`kxh` 全为空，不要用它区分）。
 - **`_course_type` 是每条教学班记录自带的字段**，由爬虫写入。`core/loader.py` 映射为界面分组：`本学期计划选课`→plan、`跨专业选课`/`专业内跨年级选课`→cross、`公选课选课`→public、`实验选课`→lab、未知→other；标签和课程数由数据动态生成，不要在前端硬编码类型列表。当前快照的课程数为 plan 9 / cross 823 / public 45（229 条计划内记录归并为 9 门课）。
 - **时间解析以 `kkapList` 为主**，`sksj` 文本仅用于展示和兜底。周次文本需支持 `6周`、`1-18周`、`2-3,5-6,9-18周`。当前数据无单双周标记，本期不处理。
-- **冲突判定**：两个时段 `weekday` 相同、节次集合相交、**且**周次集合相交才算冲突。无固定时间的 113 条课程不参与判定。
+- **冲突判定**：两个时段 `weekday` 相同、节次集合相交、**且**周次集合相交才算冲突；同一课程的不同教学班之间不算冲突；多选课程 vs 单选课程按上述规则判冲突（淡化班同样计入且参与判定），两门课程都多选时互不标记冲突；淡化只影响视觉显示。无固定时间的 113 条课程不参与判定。
 - **无固定时间课程**：`kkapList` 为空且 `sksj` 为 `&nbsp;`（当前 113 条，如军事理论、实习、实验、网课），没有可解析的时段。不要伪造网格位置；主界面把它们列在周课表卡片内、网格上方，选中后立即可见。
 - **`ctsm` 字段不可使用**：它是按某个账号预先计算的个人冲突提示，程序必须自行判定冲突。
 - **数据边界**：节次覆盖 1–15，周次覆盖 1–20；正式课表网格必须能渲染到这些边界。原型为演示方便只画 1–12 节，不能照搬。
 - **容量**：`pkrs` 为容量、`xkrs` 为已选人数；已满课程仍可加入方案，只显示「已满」标记，不阻止。
-- **同一课程只保留一个已选教学班**，换班时替换而非追加。
+- **同一课程可多选教学班**：已选的多个教学班都在课表中显示（重叠时段并排分栏）；多选时可把某一班以外的其他已选班「淡化」，淡化仅影响展示、不改变冲突判定；全部已选班都会带入自动选课目标。
 - **学生身份**：本期在根目录 `config.json` 中配置 `grade`/`major`/`class_name`，用 `fzmc`、`ktmc` 匹配「本学期计划选课」。账号密码等敏感配置须加入 `.gitignore`，不得入库。
 - 数据约定：真实选课数据按项目组决定直接入库；公开仓库前需确认无个人敏感信息。
 
@@ -88,7 +90,8 @@ python -m pytest tests/test_schedule.py::test_x -q
 
 - **A 版「经典双栏」是唯一正式方案**；B/C 仅作设计参考，不进入实现。
 - 正式页面 `templates/app.html` 从 `/api/data` 取真实数据，已选方案存 `localStorage`（键 `csclass.selected.v1`），课表/冲突全部前端计算。原型 `ui-mockup.html` 仍是硬编码演示数据，只用于设计参考，不要把它当数据源。
-- `/api/data` 合约：`courses[]`（`code/name/credits/nature/category/type/classes[]`）、`types[]`（`key/label/full/count`）、`max_period`、`total_courses`、`total_classes`、`semester`、`source`（`latest`/`archive`）、`updated_at`。每个教学班含 `id/section/teacher/time/room/capacity/enrolled/weeksText/sessions[]`（`section` 来自 `ktmc`/`fzmc`，体育俱乐部各班以它区分篮球、排球等内容）；`sessions` 为 `{day,start,end,weeks[]}`。
+- `/api/data` 合约：`courses[]`（`code/name/credits/nature/category/type/raw_type/classes[]`）、`types[]`（`key/label/full/count`）、`max_period`、`total_courses`、`total_classes`、`semester`、`source`（`latest`/`archive`）、`updated_at`。每个教学班含 `id/kcid/section/teacher/time/room/capacity/enrolled/weeksText/sessions[]`（`section` 来自 `ktmc`/`fzmc`，体育俱乐部各班以它区分篮球、排球等内容；`kcid` 来自 `jx02id`，供自动选课使用）；`sessions` 为 `{day,start,end,weeks[]}`。
+- 自动选课 API：`POST /api/selection/start`、`POST /api/selection/stop`、`GET /api/selection/status`、`POST /api/selection/verify`；凭据复用进程内存 `CREDENTIALS`，不落盘；自动选课与爬取任务互斥。抢到某个教学班后，其他待抢课程中与之时间冲突的教学班自动移出抢课列表（状态 `removed`），互不冲突的课程组才并发提交。
 - 视觉规范：暖白纸张底色；计划内深绿、跨专业琥珀、公选紫、实验蓝、冲突红；卡片 10–18px 圆角；数字使用等宽数字。
 
 ## 协作约定

@@ -79,6 +79,12 @@
   .va .cap-bar span.is-near { background: #c58a3e; }
   .va .pill-btn { border: 1px solid #d8d0c1; background: #fff; color: #4b463c; border-radius: 999px; padding: 4px 8px; font-size: 8.5px; white-space: nowrap; }
   .va .pill-btn.is-on { background: #1f5e4f; border-color: #1f5e4f; color: #fff; }
+  .va .pill-btn.is-dim { color: #7a7264; border-style: dashed; }
+  .va .pill-btn.is-dim.is-on-dim { background: #7a7264; border-color: #7a7264; color: #fff; border-style: solid; }
+  .va .class-actions { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; flex: 0 0 auto; }
+  .va .mini-tag.dim { background: #eee7d9; color: #7a7264; }
+  .va .class-row.is-dimmed { opacity: .6; border-style: dashed; background: #f3efe6; }
+  .va .class-row.is-dimmed.is-selected { background: #f3efe6; border-color: #d8cdb9; }
   .va .empty-note { font-size: 9px; color: #a19887; text-align: center; padding: 14px 4px; }
   .va .sidebar-foot { padding: 8px 16px 12px; font-size: 8px; color: #a69c8b; border-top: 1px solid #eee7d9; line-height: 1.6; }
   .va .sidebar-foot a { color: #1f5e4f; text-decoration: underline; text-underline-offset: 2px; }
@@ -118,7 +124,8 @@
   .va .t-head { background: #f1ebde; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 9.5px; color: #71695b; font-weight: 600; }
   .va .t-time { background: #f7f2e8; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
   .va .t-time b { font-size: 9.5px; color: #6b6355; }
-  .va .t-time span { font-size: 7.5px; color: #a19887; }
+  .va .t-time span { font-size: 7.5px; color: #a19887; line-height: 1.15; }
+  .va .t-time .t-end { font-size: 6.5px; color: #b7aa94; }
   .va .t-cell { background: #fcfaf4; border: 1px solid #f1ebdf; border-radius: 6px; }
   .va .t-block { border-radius: 8px; padding: 5px 6px; overflow: hidden; z-index: 2; box-shadow: 0 4px 12px rgba(38, 44, 35, .16); position: relative; }
   .va .t-block.plan { background: linear-gradient(150deg, #2f7561, #1c4b3e); color: #f4fffa; }
@@ -127,6 +134,8 @@
   .va .t-block.lab { background: linear-gradient(150deg, #4f8fa0, #2c5d6b); color: #f3fdff; }
   .va .t-block.other { background: linear-gradient(150deg, #7a7a72, #4f4f49); color: #fff; }
   .va .t-block.is-conflict { background: linear-gradient(150deg, #d45a4c, #9c2f27); color: #fff; outline: 2px solid #ffc0b7; }
+  .va .t-block.is-dim { opacity: .3; filter: grayscale(.7); box-shadow: none; }
+  .va .t-block.is-dim.is-conflict { opacity: .62; filter: none; outline: 2px solid #ffc0b7; }
   .va .t-block .b-name { font-size: 10px; font-weight: 700; line-height: 1.25; }
   .va .t-block .b-meta { font-size: 8px; opacity: .85; margin-top: 2px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .va .t-block .b-weeks { font-size: 7.5px; opacity: .75; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -140,12 +149,85 @@
   .va .t-block.split-left .b-name, .va .t-block.split-right .b-name { font-size: 8.5px; }
   .va .t-block.split-left .b-meta, .va .t-block.split-right .b-meta,
   .va .t-block.split-left .b-weeks, .va .t-block.split-right .b-weeks { display: none; }
+  .va .t-block.is-split .b-name { font-size: 8.5px; }
+  .va .t-block.is-split .b-meta, .va .t-block.is-split .b-weeks { display: none; }
   .va .no-time-card { margin: 0 0 12px; background: #f8f3e8; border: 1px dashed #d8cdb9; border-radius: 14px; padding: 11px 13px; }
   .va .no-time-card h3 { font-size: 10.5px; color: #8a7f6d; font-weight: 650; margin-bottom: 7px; }
   .va .no-time-list { display: flex; flex-wrap: wrap; gap: 6px; }
   .va .no-time-chip { background: #f3ede1; border: 1px solid #e5dccb; border-radius: 999px; padding: 5px 9px; font-size: 9.5px; color: #5d5649; display: flex; gap: 6px; align-items: center; }
+  .va .no-time-chip.is-dim { opacity: .5; border-style: dashed; }
   .va .no-time-chip button { border: 0; background: transparent; color: #a44a3e; font-size: 11px; padding: 0; }
   .va .no-time-empty { font-size: 9px; color: #a19887; }
+  .va .topbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  .va .auto-entry { border: 0; border-radius: 12px; background: #1f5e4f; color: #fff; font-size: 14px; font-weight: 700; padding: 13px 24px; box-shadow: 0 6px 18px rgba(31, 94, 79, .28); white-space: nowrap; letter-spacing: .02em; }
+  .va .auto-entry:hover { background: #184a3e; }
+
+  .auto-modal { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: center; align-items: flex-start; padding: 24px 16px; overflow-y: auto; }
+  .auto-backdrop { position: fixed; inset: 0; background: rgba(29, 41, 57, .32); }
+  .auto-panel { position: relative; z-index: 1; width: min(760px, 100%); background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 48px rgba(40, 34, 24, .28); padding: 18px; }
+  .auto-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 4px; }
+  .auto-head h2 { font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif; font-size: 19px; }
+  .auto-head p { font-size: 10.5px; color: #8c8273; margin-top: 4px; line-height: 1.55; }
+  .auto-close { border: 0; background: #f1ebde; color: #6f6553; width: 28px; height: 28px; border-radius: 999px; font-size: 15px; flex: 0 0 auto; }
+  .auto-section { margin-top: 14px; }
+  .auto-section > h3 { font-size: 12px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .auto-group { border: 1px solid #e6dfd1; border-radius: 12px; background: #fff; padding: 10px 11px; margin-bottom: 8px; }
+  .auto-group-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .auto-group-title { font-size: 12px; font-weight: 700; line-height: 1.4; }
+  .auto-group-title .course-code { display: inline; margin-left: 4px; font-size: 8.5px; color: #a09786; letter-spacing: .06em; font-weight: 500; }
+  .auto-type-tag { display: inline-block; font-size: 8.5px; padding: 2px 6px; border-radius: 999px; background: #eef5f1; color: #1f5e4f; margin-left: 5px; vertical-align: 1px; font-weight: 500; }
+  .auto-type-tag.amber { background: #fbf1e3; color: #8f5a1e; }
+  .auto-type-tag.purple { background: #f0ecf8; color: #5a4a92; }
+  .auto-type-tag.blue { background: #e8f2f4; color: #2c5d6b; }
+  .auto-mini-btns { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .auto-mini-btn { border: 1px solid #ddd5c5; background: #fffdf8; color: #6f6553; border-radius: 8px; padding: 3px 7px; font-size: 9px; }
+  .auto-mini-btn.danger { color: #a44a3e; border-color: #eccec9; }
+  .auto-mini-btn:disabled { opacity: .38; cursor: default; }
+  .auto-class { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #f8f4eb; border: 1px solid #eee7d9; border-radius: 9px; padding: 6px 8px; margin-top: 6px; }
+  .auto-class-main { min-width: 0; font-size: 10.5px; }
+  .auto-class-main b { font-weight: 650; }
+  .auto-class-meta { font-size: 9px; color: #8a8171; margin-top: 2px; line-height: 1.45; }
+  .auto-class-order { color: #a09786; font-size: 9px; margin-right: 4px; }
+  .auto-add-row { display: flex; gap: 6px; margin-top: 7px; }
+  .auto-add-row select { flex: 1; min-width: 0; border: 1px solid #ddd5c5; border-radius: 8px; padding: 5px 7px; font-size: 10px; background: #fffdf8; color: #4b463c; }
+  .auto-empty { border: 1px dashed #d8cdb9; border-radius: 12px; padding: 14px; text-align: center; font-size: 10.5px; color: #8a7f6d; background: #f8f3e8; line-height: 1.6; }
+  .auto-settings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .auto-field { display: flex; flex-direction: column; gap: 3px; font-size: 9.5px; color: #7d7464; }
+  .auto-field input, .auto-field select { border: 1px solid #ddd5c5; border-radius: 8px; background: #fffdf8; padding: 6px 8px; font-size: 10.5px; color: #2b2a26; width: 100%; }
+  .auto-advanced { margin-top: 8px; font-size: 10px; color: #7d7464; }
+  .auto-advanced summary { cursor: pointer; }
+  .auto-advanced .auto-settings-grid { margin-top: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .auto-note { font-size: 9.5px; color: #8a7f6d; line-height: 1.6; margin-top: 6px; }
+  .auto-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  .auto-btn { border: 1px solid #d8d0c1; background: #fff; color: #4b463c; border-radius: 999px; padding: 8px 14px; font-size: 11px; font-weight: 600; }
+  .auto-btn.primary { background: #1f5e4f; border-color: #1f5e4f; color: #fff; }
+  .auto-btn.danger { color: #b53a30; border-color: #ecc8c2; }
+  .auto-btn.warn { background: #b9782f; border-color: #b9782f; color: #fff; }
+  .auto-btn:disabled { opacity: .45; cursor: default; }
+  .auto-flash { font-size: 10px; color: #b53a30; margin-top: 6px; line-height: 1.5; }
+  .auto-confirm { margin-top: 8px; background: #fbece9; border: 1px solid #ecc8c2; border-radius: 10px; padding: 9px 10px; font-size: 10px; color: #7d2c25; line-height: 1.55; }
+  .auto-status-box { border: 1px solid #e6dfd1; border-radius: 12px; background: #fff; padding: 10px; }
+  .auto-phase-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 11px; font-weight: 650; flex-wrap: wrap; }
+  .auto-phase-row span { font-size: 9.5px; font-weight: 500; color: #8a8171; font-variant-numeric: tabular-nums; }
+  .auto-target-state { margin-top: 7px; display: grid; gap: 5px; }
+  .auto-state-row { background: #f8f4eb; border: 1px solid #eee7d9; border-radius: 9px; padding: 6px 8px; font-size: 10px; }
+  .auto-state-row.is-success { background: #edf6f1; border-color: #a9cdbd; color: #1f5e4f; }
+  .auto-state-row.is-failed { background: #fbe9e6; border-color: #ecc8c2; color: #a33a30; }
+  .auto-state-row.is-removed { background: #f3efe6; border-color: #d8cdb9; color: #7a7264; }
+  .auto-state-line { font-size: 9px; color: #6f685b; margin-top: 2px; line-height: 1.5; }
+  .auto-state-row.is-success .auto-state-line { color: #2c6654; }
+  .auto-logs { margin-top: 8px; background: #2a241c; color: #f2eadb; border-radius: 10px; padding: 8px 9px; max-height: 170px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; line-height: 1.65; }
+  .auto-logs div { white-space: pre-wrap; word-break: break-word; }
+  .auto-logs .t { color: #b7aa92; margin-right: 5px; }
+  .auto-verify { margin-top: 6px; border: 1px solid #e6dfd1; border-radius: 10px; background: #f8f4eb; padding: 8px 9px; font-size: 9.5px; color: #5d5649; line-height: 1.6; }
+  .auto-verify b { color: #2c3e35; }
+  .auto-verify .bad { color: #b53a30; }
+  .auto-verify .good { color: #25604b; }
+  @media (max-width: 640px) {
+    .auto-modal { padding: 0; align-items: stretch; }
+    .auto-panel { border-radius: 0; border: 0; min-height: 100vh; padding: 14px 12px 28px; width: 100%; }
+    .auto-settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
   .state-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
   .state-card { max-width: 520px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: 0 12px 32px rgba(72, 60, 42, .10); text-align: center; }
@@ -175,14 +257,50 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[ch]));
   const dayName = (d) => ["", "周一", "周二", "周三", "周四", "周五", "周六", "周日"][d] || "";
-  const PERIOD_TIMES = ["08:30", "09:15", "10:15", "11:00", "11:45", "14:00", "14:45", "15:45", "16:30", "17:15", "19:00", "19:41"];
+  // 由 data/选课数据_最新.json 的 kkapList（kssj/jssj）统计得出的各节次起止时间
+  const PERIOD_TIMES = [
+    ["08:30", "09:10"],
+    ["09:15", "09:55"],
+    ["10:15", "10:55"],
+    ["11:00", "11:40"],
+    ["11:45", "12:25"],
+    ["14:00", "14:40"],
+    ["14:45", "15:25"],
+    ["15:45", "16:25"],
+    ["16:30", "17:10"],
+    ["17:15", "17:55"],
+    ["19:00", "19:40"],
+    ["19:41", "20:20"],
+    ["20:30", "21:10"],
+    ["21:11", "21:50"],
+    ["18:00", "18:40"]
+  ];
   const DAYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
   const STORAGE_KEY = "csclass.selected.v1";
+  const DIMMED_KEY = "csclass.dimmed.v1";
+  const AUTO_TARGETS_KEY = "csclass.autoTargets.v1";
+  const AUTO_SETTINGS_KEY = "csclass.autoSettings.v1";
+  const AUTO_DEFAULT_SETTINGS = {
+    mode: "scavenge",
+    batch_id: "",
+    max_workers: 8,
+    cool_min: 5,
+    cool_max: 15,
+    schedule_start: "09:00",
+    schedule_end: "22:00",
+    oper_overrides: { "跨专业选课": "fawxkOper", "实验选课": "syxkOper" }
+  };
+  const AUTO_PHASES = {
+    idle: "尚未开始", login: "登录中", batch: "获取批次", monitoring: "监控批次",
+    entering: "进入选课页", running: "抢课中", cooldown: "冷却中",
+    waiting: "等待时间窗口", done: "已完成", stopped: "已停止", error: "出错"
+  };
 
   let DATA = null;
   let COURSES = [];
   let CLASS_MAP = new Map();
   let TYPE_MAP = {};
+  let AUTO_TIMER = null;
 
   const state = {
     type: null,
@@ -191,8 +309,17 @@
     avoidConflict: false,
     expanded: new Set(),
     selected: loadSelected(),
+    dimmed: loadDimmed(),
     focusSearch: false,
-    composing: false
+    composing: false,
+    autoOpen: false,
+    autoTargets: loadAutoTargets(),
+    autoSettings: loadAutoSettings(),
+    autoStatus: null,
+    autoVerify: null,
+    autoVerifyBusy: false,
+    autoConfirm: false,
+    autoFlash: ""
   };
 
   function loadSelected() {
@@ -212,16 +339,39 @@
     }
   }
 
+  function loadDimmed() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(DIMMED_KEY) || "[]");
+      return new Set(Array.isArray(raw) ? raw : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveDimmed() {
+    try {
+      localStorage.setItem(DIMMED_KEY, JSON.stringify(Array.from(state.dimmed)));
+    } catch (e) {
+      /* 隐私模式下不可写时忽略 */
+    }
+  }
+
   function selectedClasses() {
     return Array.from(state.selected).map((id) => CLASS_MAP.get(id)).filter(Boolean);
   }
 
-  function courseSelectedClass(course) {
-    return course.classes.find((clazz) => state.selected.has(clazz.id)) || null;
+  function selectedClassesOfCourse(course) {
+    return course.classes.filter((clazz) => state.selected.has(clazz.id));
   }
 
   function totalCredits() {
-    const sum = selectedClasses().reduce((acc, clazz) => acc + clazz.course.credits, 0);
+    const seen = new Set();
+    let sum = 0;
+    selectedClasses().forEach((clazz) => {
+      if (seen.has(clazz.course.code)) return;
+      seen.add(clazz.course.code);
+      sum += clazz.course.credits;
+    });
     return Math.round(sum * 10) / 10;
   }
 
@@ -248,12 +398,26 @@
     return null;
   }
 
+  function selectedCountMap() {
+    const map = new Map();
+    selectedClasses().forEach((clazz) => {
+      map.set(clazz.course.code, (map.get(clazz.course.code) || 0) + 1);
+    });
+    return map;
+  }
+
+  function bothCoursesMulti(counts, codeA, codeB) {
+    return (counts.get(codeA) || 0) > 1 && (counts.get(codeB) || 0) > 1;
+  }
+
   function conflictPairs() {
     const list = selectedClasses();
+    const counts = selectedCountMap();
     const pairs = [];
     for (let i = 0; i < list.length; i += 1) {
       for (let j = i + 1; j < list.length; j += 1) {
         if (list[i].course.code === list[j].course.code) continue;
+        if (bothCoursesMulti(counts, list[i].course.code, list[j].course.code)) continue;
         const info = conflictsBetween(list[i], list[j]);
         if (info) pairs.push({ a: list[i], b: list[j], info });
       }
@@ -262,8 +426,13 @@
   }
 
   function previewConflict(clazz) {
+    const counts = selectedCountMap();
+    const alreadySelected = state.selected.has(clazz.id);
+    const ownAfter = (counts.get(clazz.course.code) || 0) + (alreadySelected ? 0 : 1);
     for (const other of selectedClasses()) {
       if (other.course.code === clazz.course.code) continue;
+      const otherCount = counts.get(other.course.code) || 0;
+      if (ownAfter > 1 && otherCount > 1) continue;
       const info = conflictsBetween(clazz, other);
       if (info) return { other, info };
     }
@@ -319,12 +488,57 @@
     if (!clazz) return;
     if (state.selected.has(id)) {
       state.selected.delete(id);
+      state.dimmed.delete(id);
+      const remaining = selectedClassesOfCourse(clazz.course);
+      if (remaining.length <= 1 || remaining.every((sibling) => state.dimmed.has(sibling.id))) {
+        remaining.forEach((sibling) => state.dimmed.delete(sibling.id));
+      }
     } else {
-      clazz.course.classes.forEach((sibling) => state.selected.delete(sibling.id));
       state.selected.add(id);
       state.expanded.add(clazz.course.code);
+      selectedClassesOfCourse(clazz.course).forEach((sibling) => state.dimmed.delete(sibling.id));
+      addSelectedClassToAutoTargets(clazz);
     }
     saveSelected();
+    saveDimmed();
+    render(true);
+  }
+
+  function addSelectedClassToAutoTargets(clazz) {
+    let group = state.autoTargets.find((g) => g.kch === clazz.course.code);
+    if (!group) {
+      group = { kch: clazz.course.code, classes: [] };
+      state.autoTargets.push(group);
+    }
+    if (!group.classes.includes(clazz.id)) group.classes.push(clazz.id);
+    saveAutoTargets();
+  }
+
+  function mergeSelectedIntoAutoTargets() {
+    selectedClasses().forEach((clazz) => addSelectedClassToAutoTargets(clazz));
+  }
+
+  function courseFocusClass(course) {
+    const picked = selectedClassesOfCourse(course);
+    if (picked.length <= 1) return null;
+    const active = picked.filter((clazz) => !state.dimmed.has(clazz.id));
+    return active.length === 1 ? active[0] : null;
+  }
+
+  function focusClass(id) {
+    const clazz = CLASS_MAP.get(id);
+    if (!clazz || !state.selected.has(id)) return;
+    selectedClassesOfCourse(clazz.course).forEach((sibling) => {
+      if (sibling.id === id) state.dimmed.delete(sibling.id);
+      else state.dimmed.add(sibling.id);
+    });
+    saveDimmed();
+    render(true);
+  }
+
+  function clearCourseDim(course) {
+    selectedClassesOfCourse(course).forEach((sibling) => state.dimmed.delete(sibling.id));
+    saveDimmed();
     render(true);
   }
 
@@ -339,10 +553,8 @@
     return "";
   }
 
-  function classButtonLabel(clazz, course) {
-    if (state.selected.has(clazz.id)) return "移出";
-    if (courseSelectedClass(course)) return "换到此班";
-    return "加入";
+  function classButtonLabel(clazz) {
+    return state.selected.has(clazz.id) ? "移出" : "加入";
   }
 
   function classConflictLabel(clazz) {
@@ -361,11 +573,632 @@
     return classSection(clazz) || clazz.teacher;
   }
 
+  /* ═══════════════ 自动选课面板 ═══════════════ */
+  function loadAutoTargets() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(AUTO_TARGETS_KEY) || "[]");
+      if (!Array.isArray(raw)) return [];
+      return raw
+        .filter((g) => g && typeof g.kch === "string" && Array.isArray(g.classes))
+        .map((g) => ({ kch: g.kch, classes: g.classes.map(String) }));
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveAutoTargets() {
+    try {
+      localStorage.setItem(AUTO_TARGETS_KEY, JSON.stringify(state.autoTargets));
+    } catch (e) { /* ignore */ }
+  }
+
+  function loadAutoSettings() {
+    const saved = JSON.parse(JSON.stringify(AUTO_DEFAULT_SETTINGS));
+    try {
+      const raw = JSON.parse(localStorage.getItem(AUTO_SETTINGS_KEY) || "{}");
+      if (raw && typeof raw === "object") {
+        Object.keys(saved).forEach((key) => {
+          if (key !== "oper_overrides" && raw[key] !== undefined) saved[key] = raw[key];
+        });
+        if (raw.oper_overrides && typeof raw.oper_overrides === "object") {
+          Object.keys(raw.oper_overrides).forEach((key) => {
+            saved.oper_overrides[key] = String(raw.oper_overrides[key] || "");
+          });
+        }
+      }
+    } catch (e) { /* ignore */ }
+    return saved;
+  }
+
+  function saveAutoSettings() {
+    try {
+      localStorage.setItem(AUTO_SETTINGS_KEY, JSON.stringify(state.autoSettings));
+    } catch (e) { /* ignore */ }
+  }
+
+  function courseByCode(code) {
+    return COURSES.find((course) => course.code === code) || null;
+  }
+
+  function syncAutoTargets() {
+    const next = [];
+    state.autoTargets.forEach((group) => {
+      const course = courseByCode(group.kch);
+      if (!course) return;
+      const validIds = new Set(course.classes.map((clazz) => clazz.id));
+      const seen = new Set();
+      const ids = group.classes.filter((id) => {
+        if (!validIds.has(id) || seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
+      if (ids.length) next.push({ kch: group.kch, classes: ids });
+    });
+    state.autoTargets = next;
+  }
+
+  function importSelectedTargets() {
+    const selectedOrder = Array.from(state.selected);
+    const next = [];
+    COURSES.forEach((course) => {
+      const validIds = new Set(course.classes.map((clazz) => clazz.id));
+      const picked = selectedOrder.filter((id) => validIds.has(id));
+      if (picked.length) next.push({ kch: course.code, classes: picked });
+    });
+    state.autoTargets = next;
+    saveAutoTargets();
+  }
+
+  function targetFor(kch) {
+    return state.autoTargets.find((group) => group.kch === kch) || null;
+  }
+
+  async function requestJson(path, options) {
+    const resp = await fetch(path, Object.assign({ cache: "no-store" }, options || {}));
+    const body = await resp.json().catch(() => ({}));
+    if (!resp.ok || body.ok === false) {
+      throw new Error(body.error || ("HTTP " + resp.status));
+    }
+    return body;
+  }
+
+  function ensureAutoRoot() {
+    let root = document.getElementById("auto-modal");
+    if (!root) {
+      root = document.createElement("div");
+      root.id = "auto-modal";
+      document.body.appendChild(root);
+    }
+    return root;
+  }
+
+  function autoTypeInfo(course) {
+    const label = TYPE_MAP[course.type] ? TYPE_MAP[course.type].label : (course.raw_type || "其他");
+    const clsMap = { cross: " amber", public: " purple", lab: " blue" };
+    return { label: label, cls: clsMap[course.type] || "" };
+  }
+
+  function renderAutoTargets() {
+    const el = document.getElementById("auto-targets");
+    if (!el) return;
+    const targets = state.autoTargets;
+    if (!targets.length) {
+      el.innerHTML = '<div class="auto-empty">还没有目标课程。<br>先在主界面勾选方案，再点「从已选方案导入（覆盖）」。</div>';
+      return;
+    }
+    el.innerHTML = targets.map((group, gi) => {
+      const course = courseByCode(group.kch);
+      if (!course) return "";
+      const info = autoTypeInfo(course);
+      const classMap = new Map(course.classes.map((clazz) => [clazz.id, clazz]));
+      const rows = group.classes.map((id, ci) => {
+        const clazz = classMap.get(id);
+        if (!clazz) return "";
+        const sec = classSection(clazz);
+        const name = sec || clazz.teacher;
+        const meta = [sec ? clazz.teacher : "", clazz.time, clazz.room].filter(Boolean).join(" · ");
+        return '<div class="auto-class"><div class="auto-class-main">' +
+          '<span class="auto-class-order">' + (ci + 1) + ".</span><b>" + esc(name) + "</b>" +
+          '<div class="auto-class-meta">' + esc(meta) + "</div></div>" +
+          '<div class="auto-mini-btns">' +
+            '<button type="button" class="auto-mini-btn" data-action="auto-class-up" data-kch="' + esc(group.kch) + '" data-id="' + esc(id) + '"' + (ci === 0 ? " disabled" : "") + ">↑</button>" +
+            '<button type="button" class="auto-mini-btn" data-action="auto-class-down" data-kch="' + esc(group.kch) + '" data-id="' + esc(id) + '"' + (ci === group.classes.length - 1 ? " disabled" : "") + ">↓</button>" +
+            '<button type="button" class="auto-mini-btn danger" data-action="auto-class-remove" data-kch="' + esc(group.kch) + '" data-id="' + esc(id) + '">移除</button>' +
+          "</div></div>";
+      }).join("");
+      const chosen = new Set(group.classes);
+      const options = course.classes.filter((clazz) => !chosen.has(clazz.id))
+        .map((clazz) => {
+          const sec = classSection(clazz);
+          const label = (sec || clazz.teacher) + " · " + (sec ? clazz.teacher + " · " : "") + clazz.time;
+          return '<option value="' + esc(clazz.id) + '">' + esc(label) + "</option>";
+        }).join("");
+      const addRow = options
+        ? '<div class="auto-add-row"><select data-auto-add-select="' + esc(group.kch) + '">' + options + "</select>" +
+          '<button type="button" class="auto-mini-btn" data-action="auto-add-class" data-kch="' + esc(group.kch) + '">添加备选教学班</button></div>'
+        : '<div class="auto-note">该课程的全部教学班都已加入备选。</div>';
+      return '<div class="auto-group"><div class="auto-group-head"><div class="auto-group-title">' + esc(course.name) +
+        ' <span class="course-code">' + esc(course.code) + "</span>" +
+        '<span class="auto-type-tag' + info.cls + '">' + esc(info.label) + "</span></div>" +
+        '<div class="auto-mini-btns">' +
+          '<button type="button" class="auto-mini-btn" data-action="auto-target-up" data-kch="' + esc(group.kch) + '"' + (gi === 0 ? " disabled" : "") + ">上移</button>" +
+          '<button type="button" class="auto-mini-btn" data-action="auto-target-down" data-kch="' + esc(group.kch) + '"' + (gi === targets.length - 1 ? " disabled" : "") + ">下移</button>" +
+          '<button type="button" class="auto-mini-btn danger" data-action="auto-target-remove" data-kch="' + esc(group.kch) + '">移除</button>' +
+        "</div></div>" + rows + addRow + "</div>";
+    }).join("");
+  }
+
+  function renderAutoModal() {
+    const root = ensureAutoRoot();
+    if (!state.autoOpen) {
+      root.innerHTML = "";
+      return;
+    }
+    const s = state.autoSettings;
+    const overrides = s.oper_overrides || {};
+    const mode = s.mode === "monitor" ? "monitor" : "scavenge";
+    root.innerHTML =
+      '<div class="auto-modal" role="dialog" aria-modal="true" aria-label="自动选课">' +
+        '<div class="auto-backdrop" data-action="auto-close"></div>' +
+        '<div class="auto-panel">' +
+          '<div class="auto-head"><div><h2>自动选课</h2>' +
+            "<p>把已选方案交给后台自动提交。仅在本机运行，凭据只保存在当前服务进程内存；不会自动退课。</p></div>" +
+            '<button type="button" class="auto-close" data-action="auto-close" aria-label="关闭">×</button></div>' +
+          '<section class="auto-section"><h3><span>目标课程</span>' +
+            '<button type="button" class="auto-mini-btn" data-action="auto-import">从已选方案导入（覆盖）</button></h3>' +
+            '<div id="auto-targets"></div></section>' +
+          '<section class="auto-section"><h3>运行设置</h3>' +
+            '<div class="auto-settings-grid">' +
+              '<label class="auto-field">运行模式<select data-auto-setting="mode">' +
+                '<option value="scavenge"' + (mode === "scavenge" ? " selected" : "") + ">捡漏模式（当前批次轮询）</option>" +
+                '<option value="monitor"' + (mode === "monitor" ? " selected" : "") + ">首抢模式（等新批次开放）</option>" +
+              "</select></label>" +
+              '<label class="auto-field">批次 ID（留空自动获取）<input data-auto-setting="batch_id" type="text" value="' + esc(s.batch_id || "") + '" placeholder="留空自动获取"></label>' +
+              '<label class="auto-field">最大并发<input data-auto-setting="max_workers" type="number" min="1" max="32" value="' + esc(s.max_workers) + '"></label>' +
+              '<label class="auto-field">冷却下限（秒）<input data-auto-setting="cool_min" type="number" min="1" max="600" value="' + esc(s.cool_min) + '"></label>' +
+              '<label class="auto-field">冷却上限（秒）<input data-auto-setting="cool_max" type="number" min="1" max="600" value="' + esc(s.cool_max) + '"></label>' +
+            "</div>" +
+            '<div class="auto-settings-grid" style="margin-top:8px">' +
+              '<label class="auto-field">时间窗口开始<input data-auto-setting="schedule_start" type="text" value="' + esc(s.schedule_start) + '" placeholder="09:00"></label>' +
+              '<label class="auto-field">时间窗口结束<input data-auto-setting="schedule_end" type="text" value="' + esc(s.schedule_end) + '" placeholder="22:00"></label>' +
+            "</div>" +
+            '<details class="auto-advanced"><summary>高级：未验证通道的提交端点</summary>' +
+              '<div class="auto-settings-grid">' +
+                '<label class="auto-field">跨专业选课提交端点<input data-auto-override="跨专业选课" type="text" value="' + esc(overrides["跨专业选课"] || "") + '" placeholder="fawxkOper"></label>' +
+                '<label class="auto-field">实验选课提交端点<input data-auto-override="实验选课" type="text" value="' + esc(overrides["实验选课"] || "") + '" placeholder="syxkOper"></label>' +
+              "</div>" +
+              '<div class="auto-note">仅当「只读自检」或选课开放后抓包确认端点名与候选不同时修改；留空则使用候选默认值。</div>' +
+            "</details>" +
+            '<div class="auto-note">这是真实提交选课：开始前会再次确认。「初选抽签」阶段提交无效，仅抢选/补选阶段适用。点击停止后已发出的请求可能仍会完成。</div>' +
+          "</section>" +
+          '<div class="auto-actions">' +
+            '<button type="button" class="auto-btn" id="auto-verify-btn" data-action="auto-verify">只读自检</button>' +
+            '<button type="button" class="auto-btn primary" id="auto-start-btn" data-action="auto-start">开始自动选课</button>' +
+            '<button type="button" class="auto-btn danger" id="auto-stop-btn" data-action="auto-stop">停止</button>' +
+            '<button type="button" class="auto-btn" data-action="auto-close">关闭</button>' +
+          "</div>" +
+          '<div id="auto-flash"></div>' +
+          '<div id="auto-confirm"></div>' +
+          '<div id="auto-verify"></div>' +
+          '<section class="auto-section"><h3>运行状态</h3><div id="auto-status"></div></section>' +
+        "</div>" +
+      "</div>";
+    renderAutoTargets();
+    renderAutoVerify();
+    renderAutoConfirm();
+    renderAutoFlash();
+    renderAutoStatus();
+  }
+
+  function renderAutoFlash() {
+    const el = document.getElementById("auto-flash");
+    if (!el) return;
+    el.innerHTML = state.autoFlash ? '<div class="auto-flash">' + esc(state.autoFlash) + "</div>" : "";
+  }
+
+  function renderAutoConfirm() {
+    const el = document.getElementById("auto-confirm");
+    if (!el) return;
+    const btn = document.getElementById("auto-start-btn");
+    if (btn) btn.textContent = state.autoConfirm ? "确认开始" : "开始自动选课";
+    if (!state.autoConfirm) {
+      el.innerHTML = "";
+      return;
+    }
+    const totalGroups = state.autoTargets.length;
+    const totalClasses = state.autoTargets.reduce((n, g) => n + g.classes.length, 0);
+    el.innerHTML = '<div class="auto-confirm"><b>确认开始自动选课？</b><br>将用当前账号真实向教务系统提交选课请求：' +
+      totalGroups + " 门课程 / " + totalClasses + " 个教学班。任意一个教学班成功即视为该课程完成；" +
+      "本工具不会自动退课，停止后已发出的请求仍可能完成。" +
+      '<div style="margin-top:6px"><button type="button" class="auto-btn warn" data-action="auto-start">确认开始</button> ' +
+      '<button type="button" class="auto-btn" data-action="auto-confirm-cancel">取消</button></div></div>';
+  }
+
+  function renderAutoVerify() {
+    const el = document.getElementById("auto-verify");
+    if (!el) return;
+    const v = state.autoVerify;
+    if (!v) {
+      el.innerHTML = "";
+      return;
+    }
+    const logHtml = (v.logs || []).map((line) => "<div>" + esc(line) + "</div>").join("");
+    if (!v.ok) {
+      el.innerHTML = '<div class="auto-verify"><b>只读自检未完成：</b><span class="bad">' +
+        esc(v.error || "未知错误") + "</span>" + logHtml + "</div>";
+      return;
+    }
+    const ops = v.found_oper_names && v.found_oper_names.length
+      ? v.found_oper_names.join("、")
+      : "（页面中未发现操作名）";
+    const rows = (v.types || []).map((t) => {
+      const opState = t.oper_found
+        ? '<span class="good">已发现</span>'
+        : '<span class="bad">' + (t.verified ? "未发现" : "未确认") + "</span>";
+      const listState = t.list_ok
+        ? "可用" + (t.count != null ? "（" + t.count + " 条）" : "")
+        : "不可用";
+      return "<div><b>" + esc(t.type) + "</b>：列表接口 " + listState +
+        " · 提交端点 " + esc(t.oper) + " " + opState +
+        (t.note ? "<br>" + esc(t.note) : "") + "</div>";
+    }).join("");
+    el.innerHTML = '<div class="auto-verify"><b>只读自检结果</b>（批次 ' + esc(v.batch_id || "-") +
+      "，未提交选课）<div>页面操作名：" + esc(ops) + "</div>" + rows + logHtml + "</div>";
+  }
+
+  function renderAutoStatus() {
+    const el = document.getElementById("auto-status");
+    if (!el) return;
+    const st = state.autoStatus;
+    if (!st) {
+      el.innerHTML = '<div class="auto-status-box"><div class="auto-phase-row"><b>尚未获取状态</b></div></div>';
+      updateAutoButtons();
+      return;
+    }
+    const phase = AUTO_PHASES[st.phase] || st.phase || "尚未开始";
+    const phaseDetail = st.message && st.message !== phase ? " · " + st.message : "";
+    const counts = st.total ? "成功 " + st.success_count + " / " + st.total + " 门" : "";
+    const metaParts = [];
+    if (st.batch_id) metaParts.push("批次 " + st.batch_id);
+    if (st.mode) metaParts.push(st.mode === "monitor" ? "首抢" : "捡漏");
+    if (counts) metaParts.push(counts);
+    if (st.elapsed != null && !st.running) metaParts.push("耗时 " + st.elapsed + " 秒");
+    const groupRows = (st.groups || []).map((g) => {
+      const cls = g.status === "success" ? " is-success" : (g.status === "failed" ? " is-failed" : (g.status === "removed" ? " is-removed" : ""));
+      let label = "待抢";
+      if (g.status === "success") {
+        const winner = (g.classes || []).find((cl) => cl.id === g.winner);
+        label = "已选上" + (winner ? "：" + (classSection(winner) || winner.teacher || "") : "");
+      } else if (g.status === "failed") {
+        label = "通道失败";
+      } else if (g.status === "removed") {
+        label = "已移除";
+      }
+      const classLines = (g.classes || []).map((cl) => {
+        const name = classSection(cl) || cl.teacher || cl.id;
+        return esc(name) + (cl.message ? "：" + esc(cl.message) : "");
+      }).join(" ｜ ");
+      return '<div class="auto-state-row' + cls + '"><b>' + esc(g.name) + "</b> · " + esc(label) +
+        (g.message && (g.status === "failed" || g.status === "removed") ? " · " + esc(g.message) : "") +
+        '<div class="auto-state-line">' + classLines + "</div></div>";
+    }).join("");
+    const logs = (st.logs || []).map((line) =>
+      '<div><span class="t">' + esc(line.time) + "</span>" + esc(line.text) + "</div>"
+    ).join("");
+    const credentialNote = st.has_credentials === false
+      ? '<div class="auto-note" style="color:#b53a30">当前服务内存中没有登录凭据：请先回配置页填写学号密码并完成一次爬取/登录。</div>'
+      : "";
+    el.innerHTML = '<div class="auto-status-box"><div class="auto-phase-row"><b>' +
+      esc(phase) + esc(phaseDetail) + "</b><span>" +
+      esc(metaParts.join(" · ")) + "</span></div>" + credentialNote +
+      (groupRows ? '<div class="auto-target-state">' + groupRows + "</div>" : "") +
+      (logs ? '<div class="auto-logs" id="auto-logs">' + logs + "</div>" : "") +
+      "</div>";
+    const logBox = document.getElementById("auto-logs");
+    if (logBox) logBox.scrollTop = logBox.scrollHeight;
+    updateAutoButtons();
+  }
+
+  function updateAutoButtons() {
+    const st = state.autoStatus || {};
+    const startBtn = document.getElementById("auto-start-btn");
+    const stopBtn = document.getElementById("auto-stop-btn");
+    const verifyBtn = document.getElementById("auto-verify-btn");
+    if (startBtn) {
+      startBtn.disabled = !!st.running;
+      startBtn.textContent = state.autoConfirm ? "确认开始" : "开始自动选课";
+    }
+    if (stopBtn) stopBtn.disabled = !st.running;
+    if (verifyBtn) verifyBtn.disabled = !!st.running || state.autoVerifyBusy;
+  }
+
+  function readAutoSettingsForm() {
+    const panel = document.querySelector(".auto-panel");
+    if (!panel) return state.autoSettings;
+    const s = state.autoSettings;
+    const get = (name) => panel.querySelector('[data-auto-setting="' + name + '"]');
+    const modeEl = get("mode");
+    if (modeEl) s.mode = modeEl.value === "monitor" ? "monitor" : "scavenge";
+    const batchEl = get("batch_id");
+    if (batchEl) s.batch_id = batchEl.value.trim();
+    const readInt = (name, fallback, min, max) => {
+      const el = get(name);
+      if (!el) return fallback;
+      const num = parseInt(el.value, 10);
+      if (!Number.isFinite(num)) return fallback;
+      return Math.max(min, Math.min(max, num));
+    };
+    s.max_workers = readInt("max_workers", s.max_workers, 1, 32);
+    s.cool_min = readInt("cool_min", s.cool_min, 1, 600);
+    s.cool_max = readInt("cool_max", s.cool_max, 1, 600);
+    if (s.cool_max < s.cool_min) s.cool_max = s.cool_min;
+    const startEl = get("schedule_start");
+    if (startEl) s.schedule_start = startEl.value.trim() || "09:00";
+    const endEl = get("schedule_end");
+    if (endEl) s.schedule_end = endEl.value.trim() || "22:00";
+    s.oper_overrides = s.oper_overrides || {};
+    panel.querySelectorAll("[data-auto-override]").forEach((el) => {
+      s.oper_overrides[el.dataset.autoOverride] = el.value.trim();
+    });
+    saveAutoSettings();
+    return s;
+  }
+
+  function applyRemovedTargetsFromStatus(st) {
+    if (!st || !Array.isArray(st.groups)) return;
+    const removedIds = new Set();
+    st.groups.forEach((group) => {
+      (group.classes || []).forEach((clazz) => {
+        if (clazz.status === "removed" || group.status === "removed") removedIds.add(clazz.id);
+      });
+    });
+    if (!removedIds.size) return;
+    let changed = false;
+    state.autoTargets = state.autoTargets.map((group) => {
+      const classes = group.classes.filter((id) => !removedIds.has(id));
+      if (classes.length !== group.classes.length) changed = true;
+      return { kch: group.kch, classes: classes };
+    }).filter((group) => group.classes.length > 0);
+    if (changed) {
+      saveAutoTargets();
+      if (state.autoOpen) renderAutoTargets();
+    }
+  }
+
+  async function fetchAutoStatus() {
+    if (!state.autoOpen) return;
+    try {
+      const data = await requestJson("/api/selection/status");
+      state.autoStatus = data;
+      applyRemovedTargetsFromStatus(data);
+      renderAutoStatus();
+    } catch (e) { /* 轮询失败时保留上次状态 */ }
+  }
+
+  async function verifyAutoSelection() {
+    if (state.autoVerifyBusy) return;
+    state.autoVerifyBusy = true;
+    state.autoVerify = null;
+    updateAutoButtons();
+    const el = document.getElementById("auto-verify");
+    if (el) el.innerHTML = '<div class="auto-verify">正在登录并只读探测选课页面，请稍候…</div>';
+    try {
+      state.autoVerify = await requestJson("/api/selection/verify", { method: "POST" });
+    } catch (err) {
+      state.autoVerify = { ok: false, error: err.message || "自检失败", logs: [] };
+    } finally {
+      state.autoVerifyBusy = false;
+      renderAutoVerify();
+      updateAutoButtons();
+    }
+  }
+
+  async function startAutoSelection() {
+    syncAutoTargets();
+    if (!state.autoTargets.length) {
+      state.autoConfirm = false;
+      state.autoFlash = "请先添加至少一门目标课程";
+      renderAutoConfirm();
+      renderAutoFlash();
+      renderAutoTargets();
+      return;
+    }
+    const groups = state.autoTargets.map((g) => ({ kch: g.kch, classes: g.classes.slice() }));
+    const settings = readAutoSettingsForm();
+    state.autoFlash = "";
+    renderAutoFlash();
+    try {
+      await requestJson("/api/selection/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ groups: groups, settings: settings })
+      });
+      state.autoConfirm = false;
+      renderAutoConfirm();
+      await fetchAutoStatus();
+    } catch (err) {
+      state.autoFlash = err.message || "启动失败";
+      renderAutoConfirm();
+      renderAutoFlash();
+    }
+  }
+
+  async function stopAutoSelection() {
+    try {
+      await requestJson("/api/selection/stop", { method: "POST" });
+      await fetchAutoStatus();
+    } catch (err) {
+      state.autoFlash = err.message || "停止失败";
+      renderAutoFlash();
+    }
+  }
+
+  function openAutoModal() {
+    if (!DATA) return;
+    if (!state.autoTargets.length && state.selected.size) importSelectedTargets();
+    syncAutoTargets();
+    saveAutoTargets();
+    state.autoOpen = true;
+    state.autoConfirm = false;
+    state.autoFlash = "";
+    state.autoVerify = null;
+    renderAutoModal();
+    fetchAutoStatus();
+    if (AUTO_TIMER) clearInterval(AUTO_TIMER);
+    AUTO_TIMER = setInterval(fetchAutoStatus, 1000);
+  }
+
+  function closeAutoModal() {
+    state.autoOpen = false;
+    state.autoConfirm = false;
+    if (AUTO_TIMER) {
+      clearInterval(AUTO_TIMER);
+      AUTO_TIMER = null;
+    }
+    const root = document.getElementById("auto-modal");
+    if (root) root.innerHTML = "";
+  }
+
+  function handleAutoAction(actionEl) {
+    const action = actionEl.dataset.action;
+    if (action === "auto-open") { openAutoModal(); return; }
+    if (action === "auto-close") { closeAutoModal(); return; }
+    if (action === "auto-import") {
+      importSelectedTargets();
+      state.autoConfirm = false;
+      renderAutoTargets();
+      renderAutoConfirm();
+      return;
+    }
+    if (action === "auto-target-up" || action === "auto-target-down") {
+      const kch = actionEl.dataset.kch;
+      const idx = state.autoTargets.findIndex((g) => g.kch === kch);
+      const swap = action === "auto-target-up" ? idx - 1 : idx + 1;
+      if (idx >= 0 && swap >= 0 && swap < state.autoTargets.length) {
+        const tmp = state.autoTargets[idx];
+        state.autoTargets[idx] = state.autoTargets[swap];
+        state.autoTargets[swap] = tmp;
+        saveAutoTargets();
+        renderAutoTargets();
+      }
+      return;
+    }
+    if (action === "auto-target-remove") {
+      state.autoTargets = state.autoTargets.filter((g) => g.kch !== actionEl.dataset.kch);
+      saveAutoTargets();
+      state.autoConfirm = false;
+      renderAutoTargets();
+      renderAutoConfirm();
+      return;
+    }
+    if (action === "auto-add-class") {
+      const kch = actionEl.dataset.kch;
+      const select = document.querySelector('[data-auto-add-select="' + kch + '"]');
+      const group = targetFor(kch);
+      if (!select || !select.value || !group) return;
+      if (!group.classes.includes(select.value)) group.classes.push(select.value);
+      saveAutoTargets();
+      state.autoConfirm = false;
+      renderAutoTargets();
+      renderAutoConfirm();
+      return;
+    }
+    if (action === "auto-class-up" || action === "auto-class-down") {
+      const kch = actionEl.dataset.kch;
+      const id = actionEl.dataset.id;
+      const group = targetFor(kch);
+      if (!group) return;
+      const idx = group.classes.indexOf(id);
+      const swap = action === "auto-class-up" ? idx - 1 : idx + 1;
+      if (idx >= 0 && swap >= 0 && swap < group.classes.length) {
+        const tmp = group.classes[idx];
+        group.classes[idx] = group.classes[swap];
+        group.classes[swap] = tmp;
+        saveAutoTargets();
+        renderAutoTargets();
+      }
+      return;
+    }
+    if (action === "auto-class-remove") {
+      const kch = actionEl.dataset.kch;
+      const id = actionEl.dataset.id;
+      const group = targetFor(kch);
+      if (!group) return;
+      group.classes = group.classes.filter((cid) => cid !== id);
+      state.autoTargets = state.autoTargets.filter((g) => g.classes.length > 0);
+      saveAutoTargets();
+      state.autoConfirm = false;
+      renderAutoTargets();
+      renderAutoConfirm();
+      return;
+    }
+    if (action === "auto-verify") { verifyAutoSelection(); return; }
+    if (action === "auto-start") {
+      if (state.autoConfirm) startAutoSelection();
+      else {
+        state.autoConfirm = true;
+        state.autoFlash = "";
+        renderAutoConfirm();
+        renderAutoFlash();
+      }
+      return;
+    }
+    if (action === "auto-confirm-cancel") {
+      state.autoConfirm = false;
+      renderAutoConfirm();
+      return;
+    }
+    if (action === "auto-stop") { stopAutoSelection(); return; }
+  }
+
+  function slotOverlap(a, b) {
+    return a.day === b.day && !(a.end < b.start || b.end < a.start);
+  }
+
+  function assignBlockColumns(blocks) {
+    const visited = new Array(blocks.length).fill(false);
+    for (let i = 0; i < blocks.length; i += 1) {
+      if (visited[i]) continue;
+      const cluster = [];
+      const queue = [i];
+      visited[i] = true;
+      while (queue.length) {
+        const cur = queue.shift();
+        cluster.push(cur);
+        for (let j = 0; j < blocks.length; j += 1) {
+          if (!visited[j] && slotOverlap(blocks[cur].session, blocks[j].session)) {
+            visited[j] = true;
+            queue.push(j);
+          }
+        }
+      }
+      if (cluster.length <= 1) continue;
+      cluster.sort((x, y) => blocks[x].session.start - blocks[y].session.start || blocks[x].session.end - blocks[y].session.end);
+      const columns = [];
+      cluster.forEach((idx) => {
+        const block = blocks[idx];
+        let col = -1;
+        for (let c = 0; c < columns.length; c += 1) {
+          const clash = columns[c].some((otherIdx) => slotOverlap(block.session, blocks[otherIdx].session));
+          if (!clash) { col = c; break; }
+        }
+        if (col < 0) { col = columns.length; columns.push([]); }
+        block.col = col;
+        columns[col].push(idx);
+      });
+      cluster.forEach((idx) => { blocks[idx].cols = columns.length; });
+    }
+  }
+
   function buildBlocks() {
     const blocks = [];
+    const counts = selectedCountMap();
     selectedClasses().forEach((clazz) => {
       (clazz.sessions || []).forEach((session) => {
-        blocks.push({ clazz, course: clazz.course, session, conflict: false, split: "" });
+        blocks.push({
+          clazz, course: clazz.course, session,
+          conflict: false, dimmed: state.dimmed.has(clazz.id), col: 0, cols: 1
+        });
       });
     });
     for (let i = 0; i < blocks.length; i += 1) {
@@ -373,14 +1206,14 @@
         const a = blocks[i];
         const b = blocks[j];
         if (a.course.code === b.course.code) continue;
+        if (bothCoursesMulti(counts, a.course.code, b.course.code)) continue;
         if (sessionsOverlap(a.session, b.session)) {
           a.conflict = true;
           b.conflict = true;
-          if (!a.split) a.split = "split-left";
-          if (!b.split) b.split = "split-right";
         }
       }
     }
+    assignBlockColumns(blocks);
     return blocks;
   }
 
@@ -396,25 +1229,33 @@
     for (let p = 1; p <= maxPeriod; p += 1) {
       const time = PERIOD_TIMES[p - 1];
       html += '<div class="t-time" style="grid-row:' + (p + 1) + ';grid-column:1"><b>' + p + "</b>" +
-        (time ? "<span>" + time + "</span>" : "") + "</div>";
+        (time ? '<span>' + time[0] + '</span><span class="t-end">' + time[1] + "</span>" : "") + "</div>";
       for (let d = 1; d <= 7; d += 1) {
         html += '<div class="t-cell" style="grid-row:' + (p + 1) + ";grid-column:" + (d + 1) + '"></div>';
       }
     }
     blocks.forEach((block) => {
       const s = block.session;
-      const style = "grid-row:" + (s.start + 1) + ";grid-column:" + (s.day + 1) + ";grid-row-end:span " + (s.end - s.start + 1);
+      let style = "grid-row:" + (s.start + 1) + ";grid-column:" + (s.day + 1) + ";grid-row-end:span " + (s.end - s.start + 1);
       const classes = ["t-block", block.course.type];
       if (s.end === s.start) classes.push("is-single");
+      if (block.dimmed) classes.push("is-dim");
       if (block.conflict) classes.push("is-conflict");
-      if (block.split) classes.push(block.split);
+      if (block.cols > 1) {
+        classes.push("is-split");
+        const gapTotal = 2 * (block.cols - 1);
+        style += ";width:calc((100% - " + gapTotal + "px) / " + block.cols + ");justify-self:start;margin-left:calc(" +
+          block.col + " * ((100% - " + gapTotal + "px) / " + block.cols + " + 2px))";
+      }
       const sec = classSection(block.clazz);
-      const title = block.course.name + (sec ? "（" + sec + "）" : "") + " · " + block.clazz.teacher + " · " + block.clazz.room + " · " + block.clazz.weeksText;
+      const title = block.course.name + (sec ? "（" + sec + "）" : "") + " · " + block.clazz.teacher + " · " +
+        block.clazz.room + " · " + block.clazz.weeksText + (block.dimmed ? " · 已淡化" : "");
       html += '<div class="' + classes.join(" ") + '" style="' + style + '" title="' + esc(title) + '">';
-      html += '<div class="b-name">' + esc(block.course.name) + (sec ? " · " + esc(sec) : "") + "</div>";
+      const blockTitle = block.cols > 1 ? esc(sec || block.course.name) : esc(block.course.name) + (sec ? " · " + esc(sec) : "");
+      html += '<div class="b-name">' + blockTitle + "</div>";
       html += '<div class="b-meta">' + esc(block.clazz.teacher) + " · " + esc(block.clazz.room.split(" / ")[0]) + "</div>";
       html += '<div class="b-weeks">' + esc(block.clazz.weeksText) + "</div>";
-      if (block.conflict && !block.split) html += '<span class="b-warn">冲突</span>';
+      if (block.conflict && block.cols === 1) html += '<span class="b-warn">冲突</span>';
       html += "</div>";
     });
     return html + "</div></div>";
@@ -436,7 +1277,7 @@
     return '<div class="no-time-card"><h3>' + title + '</h3>' +
       (list.length
         ? '<div class="no-time-list">' + list.map((clazz) =>
-            '<span class="no-time-chip">' + esc(clazz.course.name) + " · " + esc(classLabel(clazz)) +
+            '<span class="no-time-chip' + (state.dimmed.has(clazz.id) ? " is-dim" : "") + '">' + esc(clazz.course.name) + " · " + esc(classLabel(clazz)) +
             '<button type="button" data-action="toggle-class" data-class-id="' + clazz.id + '" aria-label="移出">×</button></span>'
           ).join("") + "</div>"
         : '<div class="no-time-empty">实习、实验、网课等没有固定上课时间的课程，选中后会显示在这里。</div>') +
@@ -445,32 +1286,45 @@
 
   function classRowA(clazz, course) {
     const selected = state.selected.has(clazz.id);
+    const dimmed = selected && state.dimmed.has(clazz.id);
+    const multiSelected = selectedClassesOfCourse(course).length > 1;
+    const focus = courseFocusClass(course);
+    const isFocused = !!(focus && focus.id === clazz.id);
     const full = clazz.capacity > 0 && clazz.enrolled >= clazz.capacity;
     const conflict = classConflictLabel(clazz);
     const section = classSection(clazz);
     const teacherHtml = section
       ? esc(section) + '<span class="teacher-sub">' + esc(clazz.teacher) + "</span>"
       : esc(clazz.teacher);
-    return '<div class="class-row' + (selected ? " is-selected" : "") + '">' +
+    const actions = '<div class="class-actions">' +
+      (selected && multiSelected
+        ? (isFocused
+            ? '<button type="button" class="pill-btn is-dim is-on-dim" data-action="clear-dim" data-kch="' + esc(course.code) + '">取消淡化</button>'
+            : '<button type="button" class="pill-btn is-dim" data-action="dim-others" data-class-id="' + clazz.id + '">淡化其他</button>')
+        : "") +
+      '<button type="button" class="pill-btn' + (selected ? " is-on" : "") + '" data-action="toggle-class" data-class-id="' + clazz.id + '">' + classButtonLabel(clazz) + "</button>" +
+    "</div>";
+    return '<div class="class-row' + (selected ? " is-selected" : "") + (dimmed ? " is-dimmed" : "") + '">' +
       '<div class="class-main">' +
-        '<div class="class-teacher">' + teacherHtml + (full ? '<span class="mini-tag danger">已满</span>' : "") + "</div>" +
+        '<div class="class-teacher">' + teacherHtml + (full ? '<span class="mini-tag danger">已满</span>' : "") + (dimmed ? '<span class="mini-tag dim">已淡化</span>' : "") + "</div>" +
         '<div class="class-line">' + esc(clazz.time) + " · " + esc(clazz.room) + "</div>" +
         '<div class="class-line muted">' + esc(clazz.weeksText) + " · " + clazz.enrolled + "/" + clazz.capacity + " 人</div>" +
         (conflict ? '<div class="conflict-note">' + conflict + "</div>" : "") +
         '<div class="cap-bar"><span class="' + capClass(clazz) + '" style="width:' + capacityPct(clazz) + '%"></span></div>' +
       "</div>" +
-      '<button type="button" class="pill-btn' + (selected ? " is-on" : "") + '" data-action="toggle-class" data-class-id="' + clazz.id + '">' + classButtonLabel(clazz, course) + "</button>" +
+      actions +
     "</div>";
   }
 
   function courseCardA(course) {
-    const selectedCl = courseSelectedClass(course);
+    const picked = selectedClassesOfCourse(course);
     const open = state.expanded.has(course.code);
     const classes = visibleClasses(course);
-    return '<article class="course-card' + (selectedCl ? " is-picked" : "") + '">' +
+    const pickedText = picked.length > 1 ? "已选 " + picked.length + " 个教学班" : (picked.length ? "已加入" : "");
+    return '<article class="course-card' + (picked.length ? " is-picked" : "") + '">' +
       '<div class="course-head"><div><h3>' + esc(course.name) + '</h3><span class="course-code">' + esc(course.code) + "</span></div><span class=\"credit\">" + course.credits + " 学分</span></div>" +
       '<div class="course-meta">' + esc(TYPE_MAP[course.type] ? TYPE_MAP[course.type].label : "其他") + " · " + esc(course.nature) + " · " + esc(course.category) + " · " + classes.length + " 个教学班</div>" +
-      '<div class="course-actions"><span class="picked-dot">' + (selectedCl ? "已加入" : "") + '</span><button type="button" class="link-btn" data-action="toggle-course" data-course="' + course.code + '">' + (open ? "收起" : "查看教学班") + "</button></div>" +
+      '<div class="course-actions"><span class="picked-dot">' + pickedText + '</span><button type="button" class="link-btn" data-action="toggle-course" data-course="' + course.code + '">' + (open ? "收起" : "查看教学班") + "</button></div>" +
       (open ? '<div class="class-list">' + (classes.length ? classes.map((clazz) => classRowA(clazz, course)).join("") : '<div class="empty-note">当前筛选下没有可选教学班</div>') + "</div>" : "") +
     "</article>";
   }
@@ -494,12 +1348,12 @@
       "</aside>" +
       '<main class="main">' +
         '<header class="topbar"><div><div class="eyebrow">' + esc(DATA.semester || "当前学期") + ' · 深圳技术大学</div><h1>我的选课工作台</h1><p class="subtitle">先在这里试排，满意后再去教务系统正式选课。</p></div>' +
-          '<div class="stats">' +
+          '<div class="topbar-right"><button type="button" class="auto-entry" data-action="auto-open">自动选课</button><div class="stats">' +
             '<div class="stat"><span>已选课程</span><strong>' + selectedCourseCount() + '</strong><em>门</em></div>' +
             '<div class="stat"><span>总学分</span><strong>' + totalCredits() + '</strong><em>分</em></div>' +
             '<div class="stat' + (pairs.length ? " is-warn" : "") + '"><span>时间冲突</span><strong>' + pairs.length + '</strong><em>处</em></div>' +
             '<div class="stat"><span>课程库</span><strong>' + DATA.total_courses + '</strong><em>门</em></div>' +
-          "</div></header>" +
+          "</div></div></header>" +
         (DATA.source === "archive"
           ? '<div class="data-banner"><span>⚠</span><div>最新数据不可用或爬取失败，当前展示本地备份 <b>' + esc(DATA.file) + '</b>（' + esc(DATA.updated_at) + '）。<a href="/">返回配置页重新爬取</a></div></div>'
           : "") +
@@ -550,6 +1404,10 @@
       const actionEl = event.target.closest("[data-action]");
       if (!actionEl) return;
       const action = actionEl.dataset.action;
+      if (action && action.indexOf("auto-") === 0) {
+        handleAutoAction(actionEl);
+        return;
+      }
       if (action === "type") {
         state.type = actionEl.dataset.type;
         render();
@@ -564,6 +1422,15 @@
       }
       if (action === "toggle-class") {
         selectClass(actionEl.dataset.classId);
+        return;
+      }
+      if (action === "dim-others") {
+        focusClass(actionEl.dataset.classId);
+        return;
+      }
+      if (action === "clear-dim") {
+        const target = COURSES.find((course) => course.code === actionEl.dataset.kch);
+        if (target) clearCourseDim(target);
         return;
       }
       if (action === "free-only") {
@@ -601,6 +1468,13 @@
       state.focusSearch = true;
       render();
     });
+
+    const syncAutoSettings = (event) => {
+      if (!event.target.closest("[data-auto-setting]") && !event.target.closest("[data-auto-override]")) return;
+      readAutoSettingsForm();
+    };
+    document.addEventListener("input", syncAutoSettings);
+    document.addEventListener("change", syncAutoSettings);
   }
 
   function init() {
@@ -628,6 +1502,18 @@
         // 丢弃本地缓存中已不存在的教学班
         state.selected = new Set(Array.from(state.selected).filter((id) => CLASS_MAP.has(id)));
         saveSelected();
+        state.dimmed = new Set(Array.from(state.dimmed).filter((id) => state.selected.has(id) && CLASS_MAP.has(id)));
+        COURSES.forEach((course) => {
+          const picked = selectedClassesOfCourse(course);
+          const active = picked.filter((clazz) => !state.dimmed.has(clazz.id));
+          if (picked.length <= 1 || active.length !== 1) {
+            picked.forEach((clazz) => state.dimmed.delete(clazz.id));
+          }
+        });
+        saveDimmed();
+        syncAutoTargets();
+        mergeSelectedIntoAutoTargets();
+        saveAutoTargets();
         state.type = data.types && data.types.length ? data.types[0].key : null;
         render();
       })

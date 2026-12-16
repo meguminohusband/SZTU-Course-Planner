@@ -1,8 +1,8 @@
-"""选课助手本地服务：用户配置页 + 爬虫触发。
+"""选课助手本地服务：用户配置页、爬虫触发与自动选课任务。
 
 - 只绑定 127.0.0.1
 - 学号密码只保存在进程内存，不写入磁盘、不回传前端
-- 同一时刻只允许一个爬取任务
+- 同一时刻只允许一个爬取任务或自动选课任务
 """
 
 import os
@@ -14,12 +14,15 @@ from datetime import datetime
 from flask import Flask, jsonify, render_template, request
 
 import crawler
+import selector
 from core import loader
 
 app = Flask(__name__)
 
 LOCK = threading.Lock()
 CRAWL_LOCK = threading.Lock()
+SELECTION_CONTROL = threading.Lock()
+SELECTION = {"runner": None}
 CREDENTIALS = {"username": "", "password": ""}
 LOGS = deque(maxlen=400)
 STATE = {
@@ -91,6 +94,12 @@ def worker(username, password):
         CRAWL_LOCK.release()
 
 
+def selection_running():
+    with LOCK:
+        runner = SELECTION["runner"]
+    return bool(runner and runner.running)
+
+
 def start_crawl(username, password):
     if not CRAWL_LOCK.acquire(blocking=False):
         return False
@@ -135,6 +144,8 @@ def api_crawl():
     password = str(body.get("password") or "")
     if not username or not password:
         return jsonify({"ok": False, "error": "请填写学号和密码"}), 400
+    if selection_running():
+        return jsonify({"ok": False, "error": "自动选课任务正在运行，请先停止"}), 409
 
     with LOCK:
         CREDENTIALS["username"] = username
@@ -151,6 +162,8 @@ def api_refresh():
         password = CREDENTIALS["password"]
     if not username or not password:
         return jsonify({"ok": False, "error": "请先填写学号和密码并完成一次爬取"}), 400
+    if selection_running():
+        return jsonify({"ok": False, "error": "自动选课任务正在运行，请先停止"}), 409
     if not start_crawl(username, password):
         return jsonify({"ok": False, "error": "已有爬取任务在运行"}), 409
     return jsonify({"ok": True}), 202
@@ -162,6 +175,75 @@ def api_status():
     state["local_data"] = local_data()
     state["data_time_text"] = state["local_data"].get("time_text")
     return jsonify(state)
+
+
+@app.post("/api/selection/start")
+def api_selection_start():
+    if not SELECTION_CONTROL.acquire(blocking=False):
+        return jsonify({"ok": False, "error": "已有自动选课任务在运行"}), 409
+    try:
+        with LOCK:
+            username = CREDENTIALS["username"]
+            password = CREDENTIALS["password"]
+            runner = SELECTION["runner"]
+        if not username or not password:
+            return jsonify({"ok": False, "error": "请先在配置页填写学号和密码并完成一次登录/爬取"}), 400
+        if state_busy() or selection_running() or (runner and runner.running):
+            return jsonify({"ok": False, "error": "已有爬取或自动选课任务在运行"}), 409
+        payload = loader.get_payload()
+        if not payload:
+            return jsonify({"ok": False, "error": "本地没有课程数据，请先登录并爬取"}), 404
+        body = request.get_json(silent=True) or {}
+        groups, error = selector.build_groups(payload, body.get("groups"))
+        if error:
+            return jsonify({"ok": False, "error": error}), 400
+        settings = selector.normalize_settings(body.get("settings"))
+        new_runner = selector.SelectionRunner(username, password, groups, settings)
+        with LOCK:
+            SELECTION["runner"] = new_runner
+        new_runner.start()
+        return jsonify({"ok": True}), 202
+    finally:
+        SELECTION_CONTROL.release()
+
+
+def state_busy():
+    with LOCK:
+        crawl_running = STATE["running"]
+    return crawl_running or CRAWL_LOCK.locked()
+
+
+@app.post("/api/selection/stop")
+def api_selection_stop():
+    with LOCK:
+        runner = SELECTION["runner"]
+    if runner:
+        runner.stop()
+    return jsonify({"ok": True})
+
+
+@app.get("/api/selection/status")
+def api_selection_status():
+    with LOCK:
+        runner = SELECTION["runner"]
+        has_credentials = bool(CREDENTIALS["username"] and CREDENTIALS["password"])
+    state = runner.snapshot() if runner else selector.idle_snapshot()
+    state["ok"] = True
+    state["has_credentials"] = has_credentials
+    return jsonify(state)
+
+
+@app.post("/api/selection/verify")
+def api_selection_verify():
+    with LOCK:
+        username = CREDENTIALS["username"]
+        password = CREDENTIALS["password"]
+    if not username or not password:
+        return jsonify({"ok": False, "error": "请先在配置页填写学号和密码"}), 400
+    if selection_running() or state_busy():
+        return jsonify({"ok": False, "error": "当前有任务在运行，请停止后再自检"}), 409
+    report = selector.verify_setup(username, password)
+    return jsonify(report)
 
 
 if __name__ == "__main__":
